@@ -24,6 +24,7 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'prettier/prettier': 'warn',
+      'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   }
 );
