@@ -7,12 +7,15 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prettier": "prettier . --check",
+    "prettier:fix": "prettier . --write",
     "preview": "vite preview",
     "prepare": "husky || true"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx}": "npm run lint -- --fix",
-    "*.{css,scss,md}": "npx prettier --write"
+    "*.{ts,tsx,js,jsx}": "eslint --fix --cache",
+    "*.{css,scss,md}": "prettier --write"
   },
   "dependencies": {
     "react": "^19.0.0",
