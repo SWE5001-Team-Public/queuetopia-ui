@@ -2,6 +2,8 @@
 
 Queuetopia UI is a **React 19 + TypeScript** project built with **Vite**, **Tailwind CSS**, and **DaisyUI**. It includes a development environment with **ESLint, Prettier, Husky, and lint-staged** for code quality and formatting.
 
+Live URL: https://queuetopia-ui.vercel.app/
+
 ---
 
 ## 📖 Table of Contents
@@ -41,7 +43,7 @@ Queuetopia UI is a **React 19 + TypeScript** project built with **Vite**, **Tail
 ### 1️⃣ Clone the Repository
 
 ```sh
-git clone https://github.com/your-username/queuetopia-ui.git
+git clone https://github.com/SWE5001-Team-Public/queuetopia-ui.git
 cd queuetopia-ui
 ```
 
