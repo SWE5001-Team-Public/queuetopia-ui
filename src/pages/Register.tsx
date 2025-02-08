@@ -113,7 +113,7 @@ const Register = () => {
 
           <button
             type='submit'
-            className='mt-4 w-full rounded bg-blue-500 py-2 text-white hover:bg-blue-600'
+            className='btn btn-primary mt-4 w-full'
           >
             Register
           </button>
