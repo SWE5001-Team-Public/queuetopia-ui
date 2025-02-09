@@ -24,7 +24,7 @@ jobs:
       - name: Run Lint
         run: npm run lint
 
-      - name: Build Next.js App
+      - name: Build Vite
         run: npm run build
 
       - name: Install Vercel CLI
