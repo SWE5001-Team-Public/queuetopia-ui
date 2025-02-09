@@ -17,9 +17,9 @@ const Login = () => {
     const accountStore = useAccountStore.getState();
     if (result && !isEmpty(accountStore.user)) {
       toast.success('Login successful');
-      navigate('/');
+      navigate('/profile');
     } else {
-      toast.error(accountStore.error || 'An unexpected error has occured. Please try again.');
+      toast.error(accountStore.error ?? 'An unexpected error has occured. Please try again.');
     }
   };
 
