@@ -23,7 +23,7 @@ const Register = () => {
       navigate('/login');
     } else {
       toast.error(
-        useAccountStore.getState().error || 'An unexpected error has occured. Please try again.'
+        useAccountStore.getState().error ?? 'An unexpected error has occured. Please try again.'
       );
     }
   };
