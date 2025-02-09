@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '@/actions/account.action';
 import { useAccountStore } from '@/store';
@@ -10,13 +10,6 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
-  const user = useAccountStore((state) => state.user);
-  useEffect(() => {
-    if (!isEmpty(user)) {
-      navigate('/profile');
-    }
-  }, [user]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const result = await login(email, password);
@@ -24,6 +17,7 @@ const Login = () => {
     const accountStore = useAccountStore.getState();
     if (result && !isEmpty(accountStore.user)) {
       toast.success('Login successful');
+      navigate('/profile');
     } else {
       toast.error(accountStore.error ?? 'An unexpected error has occured. Please try again.');
     }

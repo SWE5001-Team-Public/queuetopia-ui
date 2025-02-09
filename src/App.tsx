@@ -7,12 +7,11 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import { AuthProvider } from './context/authContext';
 import NotFound from './404';
+import RedirectRoute from './RedirectRoute';
 
 function App() {
   return (
     <>
-      <Toaster />
-
       <AuthProvider>
         <Routes>
           {/* Public Routes */}
@@ -20,14 +19,18 @@ function App() {
             path='/'
             element={<Home />}
           />
-          <Route
-            path='/login'
-            element={<Login />}
-          />
-          <Route
-            path='/register'
-            element={<Register />}
-          />
+
+          {/* Redirect to profile if logged in */}
+          <Route element={<RedirectRoute />}>
+            <Route
+              path='/login'
+              element={<Login />}
+            />
+            <Route
+              path='/register'
+              element={<Register />}
+            />
+          </Route>
 
           {/* Protected Routes */}
           <Route element={<ProtectedRoute />}>
@@ -43,6 +46,8 @@ function App() {
           />
         </Routes>
       </AuthProvider>
+
+      <Toaster />
     </>
   );
 }

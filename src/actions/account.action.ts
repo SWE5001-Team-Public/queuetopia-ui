@@ -1,6 +1,6 @@
 import axios, { HttpStatusCode } from 'axios';
 import { useAccountStore } from '@/store';
-import { RegisterUser, User } from '@/types/Account';
+import { RegisterUser } from '@/types/Account';
 import { LOGIN_URL, REGISTER_URL } from '@/endpoints';
 
 export const register = async (user: RegisterUser) => {
@@ -43,7 +43,7 @@ export const login = async (email: string, password: string) => {
 
   try {
     setIsLoading(true);
-    setUser({} as User);
+    setUser(null);
     setError(null);
 
     const response = await axios.post(LOGIN_URL, {

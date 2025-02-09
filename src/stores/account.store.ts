@@ -8,7 +8,7 @@ interface AccountState {
   error: string | null;
   setError: (error: string | null) => void;
   user: User | null;
-  setUser: (user: User) => void;
+  setUser: (user: User | null) => void;
   logout: () => void;
 }
 
