@@ -1,18 +1,36 @@
+import { register } from '@/actions/account.action';
+import { useAccountStore } from '@/store';
+import { RegisterUser } from '@/types/Account';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 
 const Register = () => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [formData, setFormData] = useState<RegisterUser>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    password: '',
+  });
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const result = await register(formData);
 
-    // TODO: Register user
+    if (result) {
+      toast.success('Registration successful!');
+      navigate('/login');
+    } else {
+      toast.error(
+        useAccountStore.getState().error || 'An unexpected error has occured. Please try again.'
+      );
+    }
+  };
 
-    // Example: Redirect after register
-    navigate('/login?registered=true');
+  const onInputChange = (e: React.ChangeEvent<HTMLInputElement>, key: string) => {
+    e.preventDefault();
+    setFormData((prev) => ({ ...prev, [key]: e.target.value }));
   };
 
   return (
@@ -30,6 +48,8 @@ const Register = () => {
                 type='text'
                 className='grow'
                 placeholder='Jane'
+                value={formData.firstName}
+                onChange={(e) => onInputChange(e, 'firstName')}
                 required
               />
             </label>
@@ -42,6 +62,8 @@ const Register = () => {
                 type='text'
                 className='grow'
                 placeholder='Tan'
+                value={formData.lastName}
+                onChange={(e) => onInputChange(e, 'lastName')}
                 required
               />
             </label>
@@ -53,11 +75,8 @@ const Register = () => {
               <input
                 type='email'
                 placeholder='abc@xyz.com'
-                value={email}
-                onChange={(e) => {
-                  e.preventDefault();
-                  setEmail(e.target.value);
-                }}
+                value={formData.email}
+                onChange={(e) => onInputChange(e, 'email')}
                 required
               />
             </label>
@@ -75,11 +94,8 @@ const Register = () => {
                 minLength={8}
                 pattern='(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}'
                 title='Must be more than 8 characters, including number, lowercase letter, uppercase letter'
-                value={password}
-                onChange={(e) => {
-                  e.preventDefault();
-                  setPassword(e.target.value);
-                }}
+                value={formData.password}
+                onChange={(e) => onInputChange(e, 'password')}
                 required
               />
             </label>

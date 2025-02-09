@@ -1,18 +1,26 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { login } from '@/actions/account.action';
+import { useAccountStore } from '@/store';
+import { isEmpty } from 'lodash';
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const result = await login(email, password);
 
-    // TODO: Check user credentials & create session
-
-    // Example: Redirect after login
-    navigate('/');
+    const accountStore = useAccountStore.getState();
+    if (result && !isEmpty(accountStore.user)) {
+      toast.success('Login successful');
+      navigate('/');
+    } else {
+      toast.error(accountStore.error || 'An unexpected error has occured. Please try again.');
+    }
   };
 
   return (

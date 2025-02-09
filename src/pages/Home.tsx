@@ -1,21 +1,76 @@
+import { logout } from '@/actions/account.action';
+import { useAccountStore } from '@/store';
+import { isEmpty } from 'lodash';
+import toast from 'react-hot-toast';
+
+const LogoutButton = () => {
+  const onClickLogout = (e: React.MouseEvent) => {
+    e.preventDefault();
+    logout();
+    toast.success('You have been logged out');
+  };
+
+  return (
+    <button
+      className='btn btn-primary w-[48%]'
+      onClick={onClickLogout}
+    >
+      Logout
+    </button>
+  );
+};
+
+const LoginButton = () => {
+  return (
+    <a
+      href='/login'
+      className='btn btn-primary w-[48%]'
+    >
+      Login
+    </a>
+  );
+};
+
+const RegisterButton = () => {
+  return (
+    <a
+      href='/register'
+      className='btn btn-neutral w-[48%]'
+    >
+      Register
+    </a>
+  );
+};
+
 const Home = () => {
+  const user = useAccountStore((state) => state.user);
+
+  const renderButtons = () => {
+    if (isEmpty(user)) {
+      return (
+        <div className='mt-4 flex w-84 flex-row justify-between'>
+          <LoginButton />
+          <RegisterButton />
+        </div>
+      );
+    }
+
+    return (
+      <>
+        <div className='mt-4 text-center text-sm'>
+          You're currently logged in as <span className='underline'>{user?.email}</span>.
+        </div>
+        <div className='mt-4 flex w-84 justify-center'>
+          <LogoutButton />
+        </div>
+      </>
+    );
+  };
+
   return (
     <div className='flex h-screen flex-col items-center justify-center'>
       <h1 className='text-3xl font-bold'>Welcome to QueueTopia</h1>
-      <div className='mt-4 flex w-84 flex-row justify-between'>
-        <a
-          href='/login'
-          className='btn btn-primary w-[48%]'
-        >
-          Login
-        </a>
-        <a
-          href='/register'
-          className='btn btn-neutral w-[48%]'
-        >
-          Register
-        </a>
-      </div>
+      {renderButtons()}
     </div>
   );
 };
