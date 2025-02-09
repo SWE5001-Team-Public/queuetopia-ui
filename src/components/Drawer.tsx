@@ -24,7 +24,11 @@ const Hamburger = () => {
   );
 };
 
-export const Drawer = () => {
+interface DrawerProps {
+  content: React.ReactNode;
+}
+
+export const Drawer: React.FC<DrawerProps> = ({ content }) => {
   return (
     <div className='drawer'>
       <input
@@ -33,7 +37,8 @@ export const Drawer = () => {
         className='drawer-toggle'
       />
       <div className='drawer-content'>
-        <Navbar menuIcon={Hamburger} />
+        <Navbar menuIcon={Hamburger()} />
+        {content}
       </div>
       <div className='drawer-side'>
         <label

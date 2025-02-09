@@ -1,7 +1,30 @@
 import { Drawer } from '@/components/Drawer';
+import { useAccountStore } from '@/store';
+
+const ProfileCard = () => {
+  const user = useAccountStore((state) => state.user);
+
+  return (
+    <div className='card card-border bg-base-100 w-96'>
+      <div className='card-body'>
+        <h2 className='card-title'>Your Profile</h2>
+        <div className='mx-2'>
+          <div className='grid grid-cols-12 gap-2'>
+            <div className='col-span-4'>Email: </div>
+            <div className='col-span-8'>{user?.email}</div>
+            <div className='col-span-4'>Name: </div>
+            <div className='col-span-8'>
+              {user?.firstName} {user?.lastName}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 const Profile = () => {
-  return <Drawer />;
+  return <Drawer content={ProfileCard()} />;
 };
 
 export default Profile;

@@ -1,4 +1,3 @@
-import { JSX } from 'react';
 import { config } from '@/config';
 import profileImg from '@/assets/user-icon.png';
 import toast from 'react-hot-toast';
@@ -6,7 +5,7 @@ import { logout } from '@/actions/account.action';
 import { useNavigate } from 'react-router-dom';
 
 interface NavbarProps {
-  menuIcon: () => JSX.Element;
+  menuIcon: React.ReactNode;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ menuIcon }) => {
@@ -21,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ menuIcon }) => {
 
   return (
     <div className='navbar bg-base-100 shadow-sm'>
-      <div className='flex-none'>{menuIcon()}</div>
+      <div className='flex-none'>{menuIcon}</div>
       <div className='flex-1'>
         <div className='ml-4 text-xl font-semibold'>{config.appName}</div>
       </div>

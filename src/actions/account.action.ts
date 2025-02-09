@@ -51,10 +51,9 @@ export const login = async (email: string, password: string) => {
       password,
     });
 
-    // TODO: get user id
-
     if (response.status === HttpStatusCode.Ok) {
-      setUser({ id: 'sample-id-1', email: response.data.user });
+      // TODO: get and set user data from response
+      setUser({ id: 'sample-id-1', email: response.data.user, firstName: 'John', lastName: 'Doe' });
       setIsLoading(false);
       return true;
     }
