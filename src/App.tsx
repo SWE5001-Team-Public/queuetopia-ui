@@ -1,11 +1,11 @@
 import { Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './providers/AuthProvider';
 import { Toaster } from 'react-hot-toast';
 import ProtectedRoute from './ProtectedRoute';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
-import { AuthProvider } from './context/authContext';
 import NotFound from './404';
 import RedirectRoute from './RedirectRoute';
 
