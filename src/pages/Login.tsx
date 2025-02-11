@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { login } from '@/actions/account.action';
+import { login, getProfile } from '@/actions/account.action';
 import { useAccountStore } from '@/store';
 import { isEmpty } from 'lodash';
 import toast from 'react-hot-toast';
@@ -16,6 +16,7 @@ const Login = () => {
 
     const accountStore = useAccountStore.getState();
     if (result && !isEmpty(accountStore.user)) {
+      await getProfile(accountStore.user.email);
       toast.success('Login successful');
       navigate('/profile');
     } else {
