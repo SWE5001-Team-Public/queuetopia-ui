@@ -1,7 +1,7 @@
 import axios, { HttpStatusCode } from 'axios';
 import { useAccountStore } from '@/store';
 import { RegisterUser } from '@/types/Account';
-import { LOGIN_URL, REGISTER_URL } from '@/endpoints';
+import { GET_PROFILE_URL, LOGIN_URL, REGISTER_URL } from '@/endpoints';
 
 export const register = async (user: RegisterUser) => {
   const setIsLoading = useAccountStore.getState().setIsLoading;
@@ -64,6 +64,43 @@ export const login = async (email: string, password: string) => {
     if (axios.isAxiosError(error)) {
       console.error('Login failed:', error.response?.data || error.message);
       setError(error.response?.data?.message || 'Login request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+  }
+};
+
+export const getProfile = async (email: string) => {
+  const setIsLoading = useAccountStore.getState().setIsLoading;
+  const setUser = useAccountStore.getState().setUser;
+  const setError = useAccountStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setUser(null);
+    setError(null);
+
+    const response = await axios.get(GET_PROFILE_URL + `/${email}`);
+
+    if (response.status === HttpStatusCode.Ok) {
+      // TODO: get and set user data from response
+      setUser({
+        id: 'sample-id-1',
+        email: response.data.email,
+        firstName: response.data.first_name,
+        lastName: response.data.last_name,
+      });
+      setIsLoading(false);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error('Fail to retrieve profile:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Retrieve profile request failed');
     } else {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');

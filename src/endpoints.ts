@@ -2,3 +2,4 @@ export const ACCOUNT_SERVICE_URI = import.meta.env.VITE_API_URL;
 
 export const REGISTER_URL = ACCOUNT_SERVICE_URI + '/register';
 export const LOGIN_URL = ACCOUNT_SERVICE_URI + '/login';
+export const GET_PROFILE_URL = ACCOUNT_SERVICE_URI + '/account/profile';
