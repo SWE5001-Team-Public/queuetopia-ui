@@ -52,8 +52,7 @@ export const login = async (email: string, password: string) => {
     });
 
     if (response.status === HttpStatusCode.Ok) {
-      // TODO: get and set user data from response
-      setUser({ id: 'sample-id-1', email: response.data.user, firstName: 'John', lastName: 'Doe' });
+      setUser({ id: '', email: response.data.user, firstName: '', lastName: '' });
       setIsLoading(false);
       return true;
     }
@@ -84,9 +83,8 @@ export const getProfile = async (email: string) => {
     const response = await axios.get(GET_PROFILE_URL + `/${email}`);
 
     if (response.status === HttpStatusCode.Ok) {
-      // TODO: get and set user data from response
       setUser({
-        id: 'sample-id-1',
+        id: response.data.id,
         email: response.data.email,
         firstName: response.data.first_name,
         lastName: response.data.last_name,
