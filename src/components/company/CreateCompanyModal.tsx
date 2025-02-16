@@ -3,6 +3,7 @@ import { useAccountStore, useCompanyStore } from '@/store';
 import { CreateCompany } from '@/types/Company';
 import React, { useRef } from 'react';
 import toast from 'react-hot-toast';
+import { FaPlus } from 'react-icons/fa6';
 
 const CreateCompanyModal: React.FC = () => {
   const user = useAccountStore((state) => state.user);
@@ -59,6 +60,7 @@ const CreateCompanyModal: React.FC = () => {
         className='btn btn-neutral'
         onClick={openModal}
       >
+        <FaPlus size={16} />
         Add Company
       </button>
 
