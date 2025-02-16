@@ -1,3 +1,4 @@
+import CompanyTable from '@/components/company/CompanyTable';
 import CreateCompanyModal from '@/components/company/CreateCompanyModal';
 import { Drawer } from '@/components/Drawer';
 
@@ -11,12 +12,9 @@ const ProfileCard = () => {
         </div>
       </div>
 
-      <div className='card card-border bg-base-100 mt-8 w-full'>
-        <div className='card-body'>
-          <h2 className='card-title'>Manage Companies</h2>
-          <div className='mx-2'>
-            <div className='grid grid-cols-12 gap-2'>placeholder</div>
-          </div>
+      <div className='mt-4 w-full px-2'>
+        <div className='mx-2'>
+          <CompanyTable />
         </div>
       </div>
     </div>

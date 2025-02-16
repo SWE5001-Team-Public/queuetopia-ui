@@ -4,3 +4,4 @@ export const REGISTER_URL = ACCOUNT_SERVICE_URI + '/register';
 export const LOGIN_URL = ACCOUNT_SERVICE_URI + '/login';
 export const GET_PROFILE_URL = ACCOUNT_SERVICE_URI + '/account/profile';
 export const CREATE_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/create';
+export const GET_COMPANIES_URL = ACCOUNT_SERVICE_URI + '/company/get';
