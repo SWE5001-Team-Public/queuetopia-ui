@@ -8,6 +8,7 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import NotFound from './404';
 import RedirectRoute from './RedirectRoute';
+import ManageCompany from './pages/company/ManageCompany';
 
 function App() {
   return (
@@ -38,6 +39,14 @@ function App() {
               path='/profile'
               element={<Profile />}
             />
+
+            {/* Manage Company Routes */}
+            <Route path={'/company'}>
+              <Route
+                path='/company/manage'
+                element={<ManageCompany />}
+              />
+            </Route>
           </Route>
 
           <Route
