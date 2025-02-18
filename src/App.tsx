@@ -9,6 +9,7 @@ import Profile from './pages/Profile';
 import NotFound from './404';
 import RedirectRoute from './RedirectRoute';
 import ManageCompany from './pages/company/ManageCompany';
+import { Tooltip } from 'react-tooltip';
 
 function App() {
   return (
@@ -57,6 +58,8 @@ function App() {
       </AuthProvider>
 
       <Toaster />
+
+      <Tooltip id='tooltip' />
     </>
   );
 }
