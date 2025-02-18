@@ -2,7 +2,7 @@ import CompanyTable from '@/components/company/CompanyTable';
 import CreateCompanyModal from '@/components/company/CreateCompanyModal';
 import { Drawer } from '@/components/Drawer';
 
-const ProfileCard = () => {
+const CompanyCard = () => {
   return (
     <div className='flex flex-col items-center justify-center'>
       <div className='mt-4 flex w-full flex-row justify-between'>
@@ -21,8 +21,8 @@ const ProfileCard = () => {
   );
 };
 
-const ManageCompany = () => {
-  return <Drawer content={ProfileCard()} />;
+const ManageCompanies = () => {
+  return <Drawer content={CompanyCard()} />;
 };
 
-export default ManageCompany;
+export default ManageCompanies;
