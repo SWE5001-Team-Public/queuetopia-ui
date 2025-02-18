@@ -6,3 +6,4 @@ export const GET_PROFILE_URL = ACCOUNT_SERVICE_URI + '/account/profile';
 export const CREATE_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/create';
 export const GET_COMPANIES_URL = ACCOUNT_SERVICE_URI + '/company/get';
 export const GET_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/get/details';
+export const CREATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/create';

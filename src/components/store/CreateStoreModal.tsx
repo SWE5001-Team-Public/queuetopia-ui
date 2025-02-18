@@ -1,21 +1,21 @@
-import { useAccountStore } from '@/store';
-import { CreateCompany } from '@/types/Company';
+import { useCompanyStore, useStoreStore } from '@/store';
+import { CreateStore } from '@/types/Store';
 import React, { useRef } from 'react';
 import { FaPlus } from 'react-icons/fa6';
-import { toastUnderConstruction } from '../utils';
+import { createStore } from '@/actions/store.action';
+import toast from 'react-hot-toast';
 
 const CreateStoreModal: React.FC = () => {
-  const user = useAccountStore((state) => state.user);
+  const company = useCompanyStore((state) => state.company);
 
   const modalRef = useRef<HTMLDialogElement | null>(null);
 
-  const defaultFormData: CreateCompany = {
+  const defaultFormData: CreateStore = {
     name: '',
-    uen: '',
-    email: '',
-    userId: user?.id ?? '',
+    alias: '',
+    companyId: company?.id ?? '',
   };
-  const [formData, setFormData] = React.useState<CreateCompany>(defaultFormData);
+  const [formData, setFormData] = React.useState<CreateStore>(defaultFormData);
   const clearFormData = () => {
     setFormData(defaultFormData);
   };
@@ -34,22 +34,21 @@ const CreateStoreModal: React.FC = () => {
     setFormData((prev) => ({ ...prev, [key]: e.target.value }));
   };
 
-  // const handleCreateStore = async (company: CreateCompany) => {
-  //   const result = await createCompany(company);
+  const handleCreateStore = async (store: CreateStore) => {
+    const result = await createStore(store);
 
-  //   if (result) {
-  //     toast.success('Company added successfully');
-  //   } else {
-  //     toast.error(
-  //       useCompanyStore.getState().error ?? 'An unexpected error has occured. Please try again.'
-  //     );
-  //   }
-  // };
+    if (result) {
+      toast.success('Store added successfully');
+    } else {
+      toast.error(
+        useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.'
+      );
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    toastUnderConstruction();
-    // handleCreateStore(formData);
+    handleCreateStore(formData);
     closeModal();
     e.currentTarget.reset();
   };
@@ -95,8 +94,8 @@ const CreateStoreModal: React.FC = () => {
                     type='text'
                     className='input validator w-full'
                     placeholder='CJO'
-                    value={formData.uen}
-                    onChange={(e) => onInputChange(e, 'uen')}
+                    value={formData.alias}
+                    onChange={(e) => onInputChange(e, 'alias')}
                   />
                 </fieldset>
 

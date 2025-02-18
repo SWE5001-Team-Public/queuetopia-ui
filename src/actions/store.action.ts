@@ -1,0 +1,36 @@
+import axios, { HttpStatusCode } from 'axios';
+import { useStoreStore } from '@/store';
+import { CREATE_STORE_URL } from '@/endpoints';
+import { CreateStore } from '@/types/Store';
+
+export const createStore = async (store: CreateStore) => {
+  const setIsLoading = useStoreStore.getState().setIsLoading;
+  const setError = useStoreStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(CREATE_STORE_URL, {
+      name: store.name,
+      alias: store?.alias,
+      company_id: store.companyId,
+    });
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Created) {
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error('Create store failed:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Create store request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+  }
+};

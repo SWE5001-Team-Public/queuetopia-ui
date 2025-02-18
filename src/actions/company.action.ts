@@ -73,7 +73,7 @@ export const getCompanies = async (userId: string) => {
   }
 };
 
-export const getCompany = async (internalId: string) => {
+export const getCompany = async (displayId: string) => {
   const setIsLoading = useCompanyStore.getState().setIsLoading;
   const setCompany = useCompanyStore.getState().setCompany;
   const setError = useCompanyStore.getState().setError;
@@ -83,7 +83,7 @@ export const getCompany = async (internalId: string) => {
     setCompany(null);
     setError(null);
 
-    const cId = internalId.substring(1);
+    const cId = displayId.substring(1);
     const response = await axios.get(GET_COMPANY_URL + `/${cId}`);
 
     if (response.status === HttpStatusCode.Ok) {

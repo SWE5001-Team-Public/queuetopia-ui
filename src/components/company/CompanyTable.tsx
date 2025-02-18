@@ -32,7 +32,7 @@ const generateTable = (headers: string[], companies: Company[]) => {
                 <th>{index + 1}</th>
                 <td>
                   <Link
-                    to={'/company/' + company.internalId + '/store/manage'}
+                    to={'/company/' + company.displayId + '/store/manage'}
                     className='flex flex-row items-center gap-2'
                   >
                     {company.name}{' '}
