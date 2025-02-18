@@ -4,6 +4,7 @@ import { Company } from '@/types/Company';
 import React, { useEffect } from 'react';
 import { FaArrowUpRightFromSquare, FaPencil, FaRegTrashCan } from 'react-icons/fa6';
 import { toastUnderConstruction } from '../utils';
+import { Link } from 'react-router-dom';
 
 const showEmptyTable = () => {
   return (
@@ -30,8 +31,8 @@ const generateTable = (headers: string[], companies: Company[]) => {
               <tr key={company.id}>
                 <th>{index + 1}</th>
                 <td>
-                  <a
-                    href={company.internalId + '/stores'}
+                  <Link
+                    to={'/company/' + company.internalId + '/store/manage'}
                     className='flex flex-row items-center gap-2'
                   >
                     {company.name}{' '}
@@ -40,7 +41,7 @@ const generateTable = (headers: string[], companies: Company[]) => {
                       data-tooltip-content='Manage Stores'
                       data-tooltip-place='right'
                     />
-                  </a>
+                  </Link>
                 </td>
                 <td className='min-w-36'>{company.uen}</td>
                 <td className='min-w-36'>{company.email}</td>
