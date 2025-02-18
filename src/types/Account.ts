@@ -1,9 +1,9 @@
 export type User = {
   id: string;
-  uId: number;
+  uId?: number;
   email: string;
-  firstName?: string;
-  lastName?: string;
+  firstName: string;
+  lastName: string;
   displayId?: string;
 };
 
