@@ -26,6 +26,7 @@ const CreateCompanyModal: React.FC = () => {
   };
 
   const closeModal = () => {
+    clearFormData();
     modalRef.current?.close();
   };
 
@@ -49,7 +50,6 @@ const CreateCompanyModal: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     handleCreateCompany(formData);
-    clearFormData();
     closeModal();
     e.currentTarget.reset();
   };

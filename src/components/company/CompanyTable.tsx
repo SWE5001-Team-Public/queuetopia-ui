@@ -2,7 +2,9 @@ import { getCompanies } from '@/actions/company.action';
 import { useAccountStore, useCompanyStore } from '@/store';
 import { Company } from '@/types/Company';
 import React, { useEffect } from 'react';
-import { FaPencil, FaRegTrashCan } from 'react-icons/fa6';
+import { FaArrowUpRightFromSquare, FaPencil, FaRegTrashCan } from 'react-icons/fa6';
+import { toastUnderConstruction } from '../utils';
+import { Link } from 'react-router-dom';
 
 const showEmptyTable = () => {
   return (
@@ -28,14 +30,32 @@ const generateTable = (headers: string[], companies: Company[]) => {
             return (
               <tr key={company.id}>
                 <th>{index + 1}</th>
-                <td>{company.name}</td>
+                <td>
+                  <Link
+                    to={'/company/' + company.displayId + '/store/manage'}
+                    className='flex flex-row items-center gap-2'
+                  >
+                    {company.name}{' '}
+                    <FaArrowUpRightFromSquare
+                      data-tooltip-id='tooltip'
+                      data-tooltip-content='Manage Stores'
+                      data-tooltip-place='right'
+                    />
+                  </Link>
+                </td>
                 <td className='min-w-36'>{company.uen}</td>
                 <td className='min-w-36'>{company.email}</td>
                 <td className='flex space-x-2'>
-                  <button className='btn btn-sm btn-primary btn-outline'>
+                  <button
+                    className='btn btn-sm btn-primary btn-outline'
+                    onClick={toastUnderConstruction}
+                  >
                     <FaPencil />
                   </button>
-                  <button className='btn btn-sm btn-error btn-outline'>
+                  <button
+                    className='btn btn-sm btn-error btn-outline'
+                    onClick={toastUnderConstruction}
+                  >
                     <FaRegTrashCan />
                   </button>
                 </td>

@@ -8,7 +8,9 @@ import Register from './pages/Register';
 import Profile from './pages/Profile';
 import NotFound from './404';
 import RedirectRoute from './RedirectRoute';
-import ManageCompany from './pages/company/ManageCompany';
+import ManageCompanies from './pages/company/ManageCompanies';
+import { Tooltip } from 'react-tooltip';
+import ManageStores from './pages/company/{companyId}/stores/ManageStores';
 
 function App() {
   return (
@@ -44,7 +46,12 @@ function App() {
             <Route path={'/company'}>
               <Route
                 path='/company/manage'
-                element={<ManageCompany />}
+                element={<ManageCompanies />}
+              />
+
+              <Route
+                path='/company/:companyId/store/manage'
+                element={<ManageStores />}
               />
             </Route>
           </Route>
@@ -57,6 +64,8 @@ function App() {
       </AuthProvider>
 
       <Toaster />
+
+      <Tooltip id='tooltip' />
     </>
   );
 }

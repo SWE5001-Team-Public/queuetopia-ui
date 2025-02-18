@@ -1,0 +1,42 @@
+import { getCompany } from '@/actions/company.action';
+import CreateStoreModal from '@/components/store/CreateStoreModal';
+import { Drawer } from '@/components/Drawer';
+import { useCompanyStore } from '@/store';
+import { useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+
+const StoreCard = () => {
+  const { companyId } = useParams();
+  const company = useCompanyStore((state) => state.company);
+
+  useEffect(() => {
+    async function fetchCompanies() {
+      await getCompany(companyId ?? '');
+    }
+
+    fetchCompanies();
+  }, []);
+
+  return (
+    <div className='flex flex-col items-center justify-center'>
+      <div className='mt-4 flex w-full flex-row justify-between'>
+        <h2 className='ml-4 text-lg font-semibold'>
+          {company?.name ? company?.name + "'s " : ''}Stores
+        </h2>
+        <div className='mr-4'>
+          <CreateStoreModal />
+        </div>
+      </div>
+
+      <div className='mt-4 w-full px-2'>
+        <div className='mx-2'>Placeholder for table</div>
+      </div>
+    </div>
+  );
+};
+
+const ManageStores = () => {
+  return <Drawer content={StoreCard()} />;
+};
+
+export default ManageStores;

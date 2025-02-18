@@ -2,7 +2,7 @@ import { config } from '@/config';
 import profileImg from '@/assets/user-icon.png';
 import toast from 'react-hot-toast';
 import { logout } from '@/actions/account.action';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 interface NavbarProps {
   menuIcon: React.ReactNode;
@@ -64,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ menuIcon }) => {
             className='menu menu-md dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow'
           >
             <li>
-              <a href='/profile'>Profile</a>
+              <Link to='/profile'>Profile</Link>
             </li>
             <li>
               <button onClick={onClickLogout}>Logout</button>
