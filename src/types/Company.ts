@@ -1,5 +1,7 @@
 export type Company = {
   id: string;
+  cId: number;
+  internalId: string;
   name: string;
   uen: string;
   email: string;
