@@ -1,6 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './providers/AuthProvider';
-import { Toaster } from 'react-hot-toast';
 import ProtectedRoute from './ProtectedRoute';
 import Home from './pages/Home';
 import Login from './pages/Login';
@@ -11,6 +10,7 @@ import RedirectRoute from './RedirectRoute';
 import ManageCompanies from './pages/company/ManageCompanies';
 import { Tooltip } from 'react-tooltip';
 import ManageStores from './pages/company/{companyId}/stores/ManageStores';
+import { ToasterWithLimit } from './ToasterWithLimit';
 
 function App() {
   return (
@@ -63,7 +63,7 @@ function App() {
         </Routes>
       </AuthProvider>
 
-      <Toaster />
+      <ToasterWithLimit limit={3} />
 
       <Tooltip id='tooltip' />
     </>
