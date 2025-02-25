@@ -4,17 +4,18 @@ import { Drawer } from '@/components/Drawer';
 import { useCompanyStore } from '@/store';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import StoreTable from '@/components/store/StoreTable';
 
 const StoreCard = () => {
   const { companyId } = useParams();
   const company = useCompanyStore((state) => state.company);
 
   useEffect(() => {
-    async function fetchCompanies() {
+    async function fetchCompany() {
       await getCompany(companyId ?? '');
     }
 
-    fetchCompanies();
+    fetchCompany();
   }, []);
 
   return (
@@ -29,7 +30,9 @@ const StoreCard = () => {
       </div>
 
       <div className='mt-4 w-full px-2'>
-        <div className='mx-2'>Placeholder for table</div>
+        <div className='mx-2'>
+          <StoreTable />
+        </div>
       </div>
     </div>
   );
