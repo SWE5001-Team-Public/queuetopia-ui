@@ -47,7 +47,7 @@ const generateTable = (headers: string[], stores: Store[], companyId: number) =>
                     </div>
                   </Link>
                 </td>
-                <td className='min-w-36'>{store.alias}</td>
+                <td className='min-w-24'>{store.alias}</td>
                 <td>
                   <div className='flex space-x-2'>
                     <EditStoreModal

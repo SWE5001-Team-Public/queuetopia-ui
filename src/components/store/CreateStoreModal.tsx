@@ -93,7 +93,9 @@ const CreateStoreModal: React.FC = () => {
                     placeholder='CJO'
                     value={formData.alias}
                     onChange={(e) => onInputChange(e, 'alias')}
+                    pattern='^.{0,5}$'
                   />
+                  <div className='validator-hint hidden'>Alias must be less than 5 characters</div>
                 </fieldset>
 
                 <button
