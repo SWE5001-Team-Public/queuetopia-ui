@@ -48,15 +48,17 @@ const generateTable = (headers: string[], stores: Store[], companyId: number) =>
                   </Link>
                 </td>
                 <td className='min-w-36'>{store.alias}</td>
-                <td className='flex space-x-2'>
-                  <EditStoreModal
-                    store={store}
-                    companyId={companyId}
-                  />
-                  <DeleteStoreButton
-                    id={store.id}
-                    cId={companyId}
-                  />
+                <td>
+                  <div className='flex space-x-2'>
+                    <EditStoreModal
+                      store={store}
+                      companyId={companyId}
+                    />
+                    <DeleteStoreButton
+                      id={store.id}
+                      cId={companyId}
+                    />
+                  </div>
                 </td>
               </tr>
             );

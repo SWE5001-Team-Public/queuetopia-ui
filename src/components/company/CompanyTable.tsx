@@ -48,19 +48,21 @@ const generateTable = (headers: string[], companies: Company[]) => {
                 </td>
                 <td className='min-w-36'>{company.uen}</td>
                 <td className='min-w-36'>{company.email}</td>
-                <td className='flex space-x-2'>
-                  <button
-                    className='btn btn-sm btn-primary btn-outline'
-                    onClick={toastUnderConstruction}
-                  >
-                    <FaPencil />
-                  </button>
-                  <button
-                    className='btn btn-sm btn-error btn-outline'
-                    onClick={toastUnderConstruction}
-                  >
-                    <FaRegTrashCan />
-                  </button>
+                <td>
+                  <div className='flex space-x-2'>
+                    <button
+                      className='btn btn-sm btn-primary btn-outline'
+                      onClick={toastUnderConstruction}
+                    >
+                      <FaPencil />
+                    </button>
+                    <button
+                      className='btn btn-sm btn-error btn-outline'
+                      onClick={toastUnderConstruction}
+                    >
+                      <FaRegTrashCan />
+                    </button>
+                  </div>
                 </td>
               </tr>
             );
