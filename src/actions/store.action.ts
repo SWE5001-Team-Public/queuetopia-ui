@@ -1,6 +1,11 @@
 import axios, { HttpStatusCode } from 'axios';
 import { useStoreStore } from '@/store';
-import { CREATE_STORE_URL, EDIT_STORE_URL, GET_STORES_URL } from '@/endpoints';
+import {
+  CREATE_STORE_URL,
+  DEACTIVATE_STORE_URL,
+  EDIT_STORE_URL,
+  GET_STORES_URL,
+} from '@/endpoints';
 import { CreateStore, EditStore } from '@/types/Store';
 
 export const createStore = async (store: CreateStore) => {
@@ -89,6 +94,35 @@ export const editStore = async (store: EditStore) => {
     setIsLoading(false);
     if (response.status === HttpStatusCode.Ok) {
       await getStores(store.cId);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error('Edit store failed:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Edit store request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+  }
+};
+
+export const deactivateStore = async (id: string, cId: number) => {
+  const setIsLoading = useStoreStore.getState().setIsLoading;
+  const setError = useStoreStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(DEACTIVATE_STORE_URL + '/' + id);
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Ok) {
+      await getStores(cId);
       return true;
     }
 

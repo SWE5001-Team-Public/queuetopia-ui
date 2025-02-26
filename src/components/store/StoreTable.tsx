@@ -1,11 +1,11 @@
 import { getStores } from '@/actions/store.action';
 import { useCompanyStore, useStoreStore } from '@/store';
 import React, { useEffect } from 'react';
-import { FaArrowUpRightFromSquare, FaRegTrashCan } from 'react-icons/fa6';
-import { toastUnderConstruction } from '../utils';
+import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import { Store } from '@/types/Store';
 import EditStoreModal from './EditStoreModal';
+import DeleteStoreButton from './DeleteStoreButton';
 
 const showEmptyTable = () => {
   return (
@@ -53,12 +53,10 @@ const generateTable = (headers: string[], stores: Store[], companyId: number) =>
                     store={store}
                     companyId={companyId}
                   />
-                  <button
-                    className='btn btn-sm btn-error btn-outline'
-                    onClick={toastUnderConstruction}
-                  >
-                    <FaRegTrashCan />
-                  </button>
+                  <DeleteStoreButton
+                    id={store.id}
+                    cId={companyId}
+                  />
                 </td>
               </tr>
             );
