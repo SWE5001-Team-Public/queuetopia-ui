@@ -14,6 +14,7 @@ const CreateStoreModal: React.FC = () => {
     name: '',
     alias: '',
     companyId: company?.id ?? '',
+    cId: company?.cId ?? 0,
   };
   const [formData, setFormData] = React.useState<CreateStore>(defaultFormData);
   const clearFormData = () => {
@@ -35,15 +36,11 @@ const CreateStoreModal: React.FC = () => {
   };
 
   const handleCreateStore = async (store: CreateStore) => {
-    const result = await createStore(store);
-
-    if (result) {
-      toast.success('Store added successfully');
-    } else {
-      toast.error(
-        useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.'
-      );
-    }
+    await toast.promise(createStore(store), {
+      loading: 'Creating store...',
+      success: 'Store created successfully',
+      error: useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.',
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -96,7 +93,9 @@ const CreateStoreModal: React.FC = () => {
                     placeholder='CJO'
                     value={formData.alias}
                     onChange={(e) => onInputChange(e, 'alias')}
+                    pattern='^.{0,5}$'
                   />
+                  <div className='validator-hint hidden'>Alias must be less than 5 characters</div>
                 </fieldset>
 
                 <button

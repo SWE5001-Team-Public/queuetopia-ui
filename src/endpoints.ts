@@ -8,3 +8,5 @@ export const GET_COMPANIES_URL = ACCOUNT_SERVICE_URI + '/company/get';
 export const GET_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/get/details';
 export const CREATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/create';
 export const GET_STORES_URL = ACCOUNT_SERVICE_URI + '/store/get';
+export const EDIT_STORE_URL = ACCOUNT_SERVICE_URI + '/store/edit';
+export const DEACTIVATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/deactivate';

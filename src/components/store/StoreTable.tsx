@@ -1,10 +1,11 @@
 import { getStores } from '@/actions/store.action';
 import { useCompanyStore, useStoreStore } from '@/store';
 import React, { useEffect } from 'react';
-import { FaArrowUpRightFromSquare, FaPencil, FaRegTrashCan } from 'react-icons/fa6';
-import { toastUnderConstruction } from '../utils';
+import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import { Store } from '@/types/Store';
+import EditStoreModal from './EditStoreModal';
+import DeleteStoreButton from './DeleteStoreButton';
 
 const showEmptyTable = () => {
   return (
@@ -30,33 +31,34 @@ const generateTable = (headers: string[], stores: Store[], companyId: number) =>
             return (
               <tr key={store.id}>
                 <th>{index + 1}</th>
-                <td>
+                <td className='min-w-36'>
                   <Link
                     to={'/company/' + companyId + '/store/manage'}
                     className='flex flex-row items-center gap-2'
                   >
                     {store.name}{' '}
-                    <FaArrowUpRightFromSquare
-                      data-tooltip-id='tooltip'
-                      data-tooltip-content='Manage Stores'
-                      data-tooltip-place='right'
-                    />
+                    <div className='min-w-4'>
+                      <FaArrowUpRightFromSquare
+                        data-tooltip-id='tooltip'
+                        data-tooltip-content='Manage Stores'
+                        data-tooltip-place='right'
+                        size={14}
+                      />
+                    </div>
                   </Link>
                 </td>
-                <td className='min-w-36'>{store.alias}</td>
-                <td className='flex space-x-2'>
-                  <button
-                    className='btn btn-sm btn-primary btn-outline'
-                    onClick={toastUnderConstruction}
-                  >
-                    <FaPencil />
-                  </button>
-                  <button
-                    className='btn btn-sm btn-error btn-outline'
-                    onClick={toastUnderConstruction}
-                  >
-                    <FaRegTrashCan />
-                  </button>
+                <td className='min-w-24'>{store.alias}</td>
+                <td>
+                  <div className='flex space-x-2'>
+                    <EditStoreModal
+                      store={store}
+                      companyId={companyId}
+                    />
+                    <DeleteStoreButton
+                      id={store.id}
+                      cId={companyId}
+                    />
+                  </div>
                 </td>
               </tr>
             );
@@ -73,7 +75,9 @@ const StoreTable: React.FC = () => {
 
   useEffect(() => {
     async function fetchCompanies() {
-      await getStores(company?.cId.toString() ?? '');
+      if (company?.cId) {
+        await getStores(company.cId);
+      }
     }
 
     fetchCompanies();
