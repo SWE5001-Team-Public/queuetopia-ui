@@ -11,6 +11,11 @@ interface DeleteStoreButtonProps {
 
 const DeleteStoreButton: React.FC<DeleteStoreButtonProps> = ({ id, cId }) => {
   const handleDeactivateStore = async () => {
+    const confirmed = window.confirm('Are you sure you want to deactivate this store?');
+    if (!confirmed) {
+      return;
+    }
+
     await toast.promise(deactivateStore(id, cId), {
       loading: 'Deactivating store...',
       success: 'Store deactivated successfully',
