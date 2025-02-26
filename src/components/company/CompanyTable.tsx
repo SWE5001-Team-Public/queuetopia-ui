@@ -30,17 +30,20 @@ const generateTable = (headers: string[], companies: Company[]) => {
             return (
               <tr key={company.id}>
                 <th>{index + 1}</th>
-                <td>
+                <td className='min-w-36'>
                   <Link
                     to={'/company/' + company.displayId + '/store/manage'}
                     className='flex flex-row items-center gap-2'
                   >
                     {company.name}{' '}
-                    <FaArrowUpRightFromSquare
-                      data-tooltip-id='tooltip'
-                      data-tooltip-content='Manage Stores'
-                      data-tooltip-place='right'
-                    />
+                    <div className='min-w-4'>
+                      <FaArrowUpRightFromSquare
+                        data-tooltip-id='tooltip'
+                        data-tooltip-content='Manage Stores'
+                        data-tooltip-place='right'
+                        size={14}
+                      />
+                    </div>
                   </Link>
                 </td>
                 <td className='min-w-36'>{company.uen}</td>
