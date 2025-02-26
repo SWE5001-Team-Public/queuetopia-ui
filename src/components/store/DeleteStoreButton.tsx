@@ -11,10 +11,10 @@ interface DeleteStoreButtonProps {
 
 const DeleteStoreButton: React.FC<DeleteStoreButtonProps> = ({ id, cId }) => {
   const handleDeactivateStore = async () => {
-    toast.promise(deactivateStore(id, cId), {
+    await toast.promise(deactivateStore(id, cId), {
       loading: 'Deactivating store...',
       success: 'Store deactivated successfully',
-      error: `Failed to deactivate store: ${useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.'}`,
+      error: useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.',
     });
   };
 

@@ -45,15 +45,11 @@ const EditStoreModal: React.FC<EditStoreModalProps> = ({ store, companyId }) => 
   };
 
   const handleEditStore = async (store: EditStore) => {
-    const result = await editStore(store);
-
-    if (result) {
-      toast.success('Store updated successfully');
-    } else {
-      toast.error(
-        useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.'
-      );
-    }
+    await toast.promise(editStore(store), {
+      loading: 'Updating store...',
+      success: 'Store updated successfully',
+      error: useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.',
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

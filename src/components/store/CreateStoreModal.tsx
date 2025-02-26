@@ -36,15 +36,11 @@ const CreateStoreModal: React.FC = () => {
   };
 
   const handleCreateStore = async (store: CreateStore) => {
-    const result = await createStore(store);
-
-    if (result) {
-      toast.success('Store added successfully');
-    } else {
-      toast.error(
-        useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.'
-      );
-    }
+    await toast.promise(createStore(store), {
+      loading: 'Creating store...',
+      success: 'Store created successfully',
+      error: useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.',
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

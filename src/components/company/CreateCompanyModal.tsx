@@ -36,15 +36,12 @@ const CreateCompanyModal: React.FC = () => {
   };
 
   const handleCreateCompany = async (company: CreateCompany) => {
-    const result = await createCompany(company);
-
-    if (result) {
-      toast.success('Company added successfully');
-    } else {
-      toast.error(
-        useCompanyStore.getState().error ?? 'An unexpected error has occured. Please try again.'
-      );
-    }
+    await toast.promise(createCompany(company), {
+      loading: 'Creating company...',
+      success: 'Company created successfully',
+      error:
+        useCompanyStore.getState().error ?? 'An unexpected error has occured. Please try again.',
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
