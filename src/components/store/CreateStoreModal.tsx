@@ -14,6 +14,7 @@ const CreateStoreModal: React.FC = () => {
     name: '',
     alias: '',
     companyId: company?.id ?? '',
+    cId: company?.cId ?? 0,
   };
   const [formData, setFormData] = React.useState<CreateStore>(defaultFormData);
   const clearFormData = () => {

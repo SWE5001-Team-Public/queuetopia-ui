@@ -11,4 +11,12 @@ export type CreateStore = {
   name: string;
   alias?: string;
   companyId: string;
+  cId: number;
+};
+
+export type EditStore = {
+  id: string;
+  name: string;
+  alias?: string;
+  cId: number;
 };

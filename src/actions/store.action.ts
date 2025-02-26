@@ -1,7 +1,7 @@
 import axios, { HttpStatusCode } from 'axios';
 import { useStoreStore } from '@/store';
-import { CREATE_STORE_URL, GET_STORES_URL } from '@/endpoints';
-import { CreateStore } from '@/types/Store';
+import { CREATE_STORE_URL, EDIT_STORE_URL, GET_STORES_URL } from '@/endpoints';
+import { CreateStore, EditStore } from '@/types/Store';
 
 export const createStore = async (store: CreateStore) => {
   const setIsLoading = useStoreStore.getState().setIsLoading;
@@ -19,6 +19,7 @@ export const createStore = async (store: CreateStore) => {
 
     setIsLoading(false);
     if (response.status === HttpStatusCode.Created) {
+      await getStores(store.cId);
       return true;
     }
 
@@ -35,7 +36,7 @@ export const createStore = async (store: CreateStore) => {
   }
 };
 
-export const getStores = async (cId: string) => {
+export const getStores = async (cId: number) => {
   const setIsLoading = useStoreStore.getState().setIsLoading;
   const setStores = useStoreStore.getState().setStores;
   const setError = useStoreStore.getState().setError;
@@ -64,6 +65,39 @@ export const getStores = async (cId: string) => {
 
       console.error('Fail to retrieve stores:', error.response?.data || error.message);
       setError(error.response?.data?.message || 'Retrieve stores request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+  }
+};
+
+export const editStore = async (store: EditStore) => {
+  const setIsLoading = useStoreStore.getState().setIsLoading;
+  const setError = useStoreStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(EDIT_STORE_URL, {
+      id: store.id,
+      name: store.name,
+      alias: store?.alias,
+    });
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Ok) {
+      await getStores(store.cId);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error('Edit store failed:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Edit store request failed');
     } else {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');
