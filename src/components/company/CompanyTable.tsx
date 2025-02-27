@@ -2,9 +2,10 @@ import { getCompanies } from '@/actions/company.action';
 import { useAccountStore, useCompanyStore } from '@/store';
 import { Company } from '@/types/Company';
 import React, { useEffect } from 'react';
-import { FaArrowUpRightFromSquare, FaPencil, FaRegTrashCan } from 'react-icons/fa6';
-import { toastUnderConstruction } from '../utils';
+import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
+import EditCompanyModal from './EditCompanyModal';
+import DeleteCompanyButton from './DeleteCompanyButton';
 
 const showEmptyTable = () => {
   return (
@@ -50,18 +51,11 @@ const generateTable = (headers: string[], companies: Company[]) => {
                 <td className='min-w-36'>{company.email}</td>
                 <td>
                   <div className='flex space-x-2'>
-                    <button
-                      className='btn btn-sm btn-primary btn-outline'
-                      onClick={toastUnderConstruction}
-                    >
-                      <FaPencil />
-                    </button>
-                    <button
-                      className='btn btn-sm btn-error btn-outline'
-                      onClick={toastUnderConstruction}
-                    >
-                      <FaRegTrashCan />
-                    </button>
+                    <EditCompanyModal company={company} />
+                    <DeleteCompanyButton
+                      id={company.id}
+                      userId={company.userId}
+                    />
                   </div>
                 </td>
               </tr>

@@ -1,7 +1,13 @@
 import axios, { HttpStatusCode } from 'axios';
 import { useCompanyStore } from '@/store';
-import { CreateCompany } from '@/types/Company';
-import { CREATE_COMPANY_URL, GET_COMPANIES_URL, GET_COMPANY_URL } from '@/endpoints';
+import { CreateCompany, EditCompany } from '@/types/Company';
+import {
+  CREATE_COMPANY_URL,
+  DEACTIVATE_COMPANY_URL,
+  EDIT_COMPANY_URL,
+  GET_COMPANIES_URL,
+  GET_COMPANY_URL,
+} from '@/endpoints';
 
 export const createCompany = async (company: CreateCompany) => {
   const setIsLoading = useCompanyStore.getState().setIsLoading;
@@ -57,10 +63,11 @@ export const getCompanies = async (userId: string) => {
 
     return false;
   } catch (error: unknown) {
+    setCompanies([]);
     setIsLoading(false);
+
     if (axios.isAxiosError(error)) {
       if (error.response?.status === HttpStatusCode.NotFound) {
-        setIsLoading(false);
         return true;
       }
 
@@ -94,15 +101,79 @@ export const getCompany = async (displayId: string) => {
 
     return false;
   } catch (error: unknown) {
+    setCompany(null);
     setIsLoading(false);
+
     if (axios.isAxiosError(error)) {
       if (error.response?.status === HttpStatusCode.NotFound) {
-        setIsLoading(false);
         return true;
       }
 
       console.error('Fail to retrieve companies:', error.response?.data || error.message);
       setError(error.response?.data?.message || 'Retrieve companies request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+  }
+};
+
+export const editCompany = async (company: EditCompany, userId: string) => {
+  const setIsLoading = useCompanyStore.getState().setIsLoading;
+  const setError = useCompanyStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(EDIT_COMPANY_URL, {
+      id: company.id,
+      name: company.name,
+      uen: company.uen,
+      email: company.email,
+    });
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Ok) {
+      await getCompanies(userId);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error('Edit store failed:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Edit store request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+  }
+};
+
+export const deactivateCompany = async (id: string, userId: string) => {
+  const setIsLoading = useCompanyStore.getState().setIsLoading;
+  const setError = useCompanyStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(DEACTIVATE_COMPANY_URL + '/' + id);
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Ok) {
+      await getCompanies(userId);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error('Edit store failed:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Edit store request failed');
     } else {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');
