@@ -14,3 +14,10 @@ export type CreateCompany = {
   email: string;
   userId: string;
 };
+
+export type EditCompany = {
+  id: string;
+  name: string;
+  uen: string;
+  email: string;
+};
