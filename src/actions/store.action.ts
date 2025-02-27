@@ -61,10 +61,11 @@ export const getStores = async (cId: number) => {
 
     return false;
   } catch (error: unknown) {
+    setStores([]);
     setIsLoading(false);
+
     if (axios.isAxiosError(error)) {
       if (error.response?.status === HttpStatusCode.NotFound) {
-        setIsLoading(false);
         return true;
       }
 
