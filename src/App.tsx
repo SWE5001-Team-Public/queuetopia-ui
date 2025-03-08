@@ -11,6 +11,7 @@ import ManageCompanies from './pages/company/ManageCompanies';
 import { Tooltip } from 'react-tooltip';
 import ManageStores from './pages/company/{companyId}/stores/ManageStores';
 import { ToasterWithLimit } from './ToasterWithLimit';
+import ManageQueues from './pages/company/{companyId}/store/{storeId}/queue/ManageQueue';
 
 function App() {
   return (
@@ -52,6 +53,11 @@ function App() {
               <Route
                 path='/company/:companyId/store/manage'
                 element={<ManageStores />}
+              />
+
+              <Route
+                path='/company/:companyId/store/:storeId/queue/manage'
+                element={<ManageQueues />}
               />
             </Route>
           </Route>

@@ -1,5 +1,7 @@
-export const ACCOUNT_SERVICE_URI = import.meta.env.VITE_API_URL;
+export const ACCOUNT_SERVICE_URI = import.meta.env.VITE_ACCOUNT_SERVICE_URL;
+export const QUEUE_MGR_SERVICE_URI = import.meta.env.VITE_QUEUE_MGR_SERVICE_URL;
 
+// Account Service Endpoints
 export const REGISTER_URL = ACCOUNT_SERVICE_URI + '/register';
 export const LOGIN_URL = ACCOUNT_SERVICE_URI + '/login';
 export const GET_PROFILE_URL = ACCOUNT_SERVICE_URI + '/account/profile';
@@ -10,5 +12,9 @@ export const EDIT_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/edit';
 export const DEACTIVATE_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/deactivate';
 export const CREATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/create';
 export const GET_STORES_URL = ACCOUNT_SERVICE_URI + '/store/get';
+export const GET_STORE_URL = ACCOUNT_SERVICE_URI + '/store/details';
 export const EDIT_STORE_URL = ACCOUNT_SERVICE_URI + '/store/edit';
 export const DEACTIVATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/deactivate';
+
+// Queue Manager Service Endpoints
+export const GET_QUEUES_URL = QUEUE_MGR_SERVICE_URI + '/queue/get';

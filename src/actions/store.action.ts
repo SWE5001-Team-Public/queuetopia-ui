@@ -4,6 +4,7 @@ import {
   CREATE_STORE_URL,
   DEACTIVATE_STORE_URL,
   EDIT_STORE_URL,
+  GET_STORE_URL,
   GET_STORES_URL,
 } from '@/endpoints';
 import { CreateStore, EditStore } from '@/types/Store';
@@ -71,6 +72,44 @@ export const getStores = async (cId: number) => {
 
       console.error('Fail to retrieve stores:', error.response?.data || error.message);
       setError(error.response?.data?.message || 'Retrieve stores request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+  }
+};
+
+export const getStore = async (displayId: string) => {
+  const setIsLoading = useStoreStore.getState().setIsLoading;
+  const setStore = useStoreStore.getState().setStore;
+  const setError = useStoreStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setStore(null);
+    setError(null);
+
+    const sId = displayId.substring(1);
+    const response = await axios.get(GET_STORE_URL + `/${sId}`);
+
+    if (response.status === HttpStatusCode.Ok) {
+      setStore({ ...response.data });
+      setIsLoading(false);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setStore(null);
+    setIsLoading(false);
+
+    if (axios.isAxiosError(error)) {
+      if (error.response?.status === HttpStatusCode.NotFound) {
+        return true;
+      }
+
+      console.error('Fail to retrieve companies:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Retrieve companies request failed');
     } else {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');
