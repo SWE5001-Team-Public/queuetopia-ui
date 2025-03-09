@@ -11,11 +11,17 @@ const StoreCard = () => {
   const company = useCompanyStore((state) => state.company);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchCompany() {
-      await getCompany(companyId ?? '');
+      await getCompany(companyId ?? '', controller.signal);
     }
 
     fetchCompany();
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   return (

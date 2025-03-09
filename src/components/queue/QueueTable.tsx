@@ -78,13 +78,19 @@ const QueueTable: React.FC = () => {
   const queues = useQueueStore((state) => state.queues);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchQueues() {
       if (store?.id) {
-        await getQueues(store.id);
+        await getQueues(store.id, controller.signal);
       }
     }
 
     fetchQueues();
+
+    return () => {
+      controller.abort();
+    };
   }, [store?.id]);
 
   const headers = [

@@ -9,3 +9,9 @@ export type Queue = {
   deactivated: boolean;
   storeId: string;
 };
+
+export type CreateStoreQueue = {
+  queueType: string;
+  description?: string;
+  storeId: string;
+};

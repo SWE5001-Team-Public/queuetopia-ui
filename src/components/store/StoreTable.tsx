@@ -83,13 +83,19 @@ const StoreTable: React.FC = () => {
   const stores = useStoreStore((state) => state.stores);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchCompanies() {
       if (company?.cId) {
-        await getStores(company.cId);
+        await getStores(company.cId, controller.signal);
       }
     }
 
     fetchCompanies();
+
+    return () => {
+      controller.abort();
+    };
   }, [company?.cId]);
 
   const headers = ['#', 'Store Name', 'Alias', 'Actions'];

@@ -1,0 +1,129 @@
+import { useStoreStore } from '@/store';
+import { createQueue } from '@/actions/queue.action';
+import React, { useRef } from 'react';
+import { FaPlus } from 'react-icons/fa6';
+import toast from 'react-hot-toast';
+import { CreateStoreQueue } from '@/types/Queue';
+
+const CreateQueueModal: React.FC = () => {
+  const store = useStoreStore((state) => state.store);
+
+  const modalRef = useRef<HTMLDialogElement | null>(null);
+
+  const defaultFormData: CreateStoreQueue = {
+    queueType: '',
+    description: '',
+    storeId: '',
+  };
+  const [formData, setFormData] = React.useState<CreateStoreQueue>(defaultFormData);
+  const clearFormData = () => {
+    setFormData(defaultFormData);
+  };
+
+  const openModal = () => {
+    modalRef.current?.showModal();
+  };
+
+  const closeModal = () => {
+    clearFormData();
+    modalRef.current?.close();
+  };
+
+  const onInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    key: string
+  ) => {
+    e.preventDefault();
+    setFormData((prev) => ({ ...prev, [key]: e.target.value }));
+  };
+
+  const handleCreateStoreQueue = async (queue: CreateStoreQueue) => {
+    await toast.promise(createQueue({ ...queue, storeId: store?.id ?? '' }), {
+      loading: 'Creating store queue...',
+      success: 'Store queue created successfully',
+      error: 'Queue type already exists for this store',
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    handleCreateStoreQueue(formData);
+    closeModal();
+    e.currentTarget.reset();
+  };
+
+  return (
+    <>
+      <button
+        className='btn btn-neutral'
+        onClick={openModal}
+      >
+        <FaPlus size={16} />
+        Add Queue
+      </button>
+
+      <dialog
+        ref={modalRef}
+        className='modal'
+      >
+        <div className='modal-box'>
+          <div className='flex items-center justify-center'>
+            <div className='w-full max-w-md rounded-lg p-6'>
+              <h2 className='text-center text-lg font-bold uppercase'>Add Queue</h2>
+              <form
+                className='mt-4'
+                onSubmit={handleSubmit}
+              >
+                <fieldset className='fieldset'>
+                  <legend className='fieldset-legend'>Queue Type</legend>
+                  <select
+                    value={formData.queueType}
+                    onChange={(e) => onInputChange(e, 'queueType')}
+                    className='select validator w-full'
+                    required
+                  >
+                    <option
+                      disabled
+                      value=''
+                    >
+                      Select type
+                    </option>
+                    <option value='Virtual'>Virtual</option>
+                    <option value='Physical'>Physical</option>
+                  </select>
+                </fieldset>
+
+                <fieldset className='fieldset'>
+                  <legend className='fieldset-legend'>Description</legend>
+                  <input
+                    type='text'
+                    className='input w-full'
+                    value={formData.description}
+                    onChange={(e) => onInputChange(e, 'description')}
+                  />
+                </fieldset>
+
+                <button
+                  type='submit'
+                  className='btn btn-neutral mt-4 w-full'
+                >
+                  Create
+                </button>
+
+                <button
+                  type='reset'
+                  className='btn btn-error btn-outline mt-4 w-full'
+                  onClick={closeModal}
+                >
+                  Cancel
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+};
+
+export default CreateQueueModal;

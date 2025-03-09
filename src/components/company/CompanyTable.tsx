@@ -74,13 +74,19 @@ const CompanyTable: React.FC = () => {
   const companies = useCompanyStore((state) => state.companies);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchCompanies() {
       if (user?.id) {
-        await getCompanies(user?.id ?? '');
+        await getCompanies(user?.id ?? '', controller.signal);
       }
     }
 
     fetchCompanies();
+
+    return () => {
+      controller.abort();
+    };
   }, [user?.id]);
 
   const headers = ['#', 'Company Name', 'UEN', 'Email', 'Actions'];

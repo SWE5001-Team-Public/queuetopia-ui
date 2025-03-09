@@ -1,8 +1,43 @@
 import axios, { HttpStatusCode } from 'axios';
 import { useQueueStore } from '@/store';
-import { GET_QUEUES_URL } from '@/endpoints';
+import { CREATE_STORE_QUEUE_URL, GET_QUEUES_URL } from '@/endpoints';
+import { CreateStoreQueue } from '@/types/Queue';
 
-export const getQueues = async (storeId: string) => {
+export const createQueue = async (queue: CreateStoreQueue) => {
+  const setIsLoading = useQueueStore.getState().setIsLoading;
+  const setError = useQueueStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(CREATE_STORE_QUEUE_URL, {
+      queue_type: queue.queueType,
+      description: queue?.description,
+      store_id: queue.storeId,
+    });
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Created) {
+      await getQueues(queue.storeId);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      setError(error.response?.data?.detail || 'Create store queue request failed');
+      console.error('Create store queue failed:', error.response?.data || error.message);
+    } else {
+      setError('An unexpected error occurred');
+      console.error('Unexpected error:', error);
+    }
+    throw error;
+  }
+};
+
+export const getQueues = async (storeId: string, signal?: AbortSignal) => {
   const setIsLoading = useQueueStore.getState().setIsLoading;
   const setQueues = useQueueStore.getState().setQueues;
   const setError = useQueueStore.getState().setError;
@@ -12,7 +47,7 @@ export const getQueues = async (storeId: string) => {
     setQueues([]);
     setError(null);
 
-    const response = await axios.get(GET_QUEUES_URL + `/${storeId}`);
+    const response = await axios.get(GET_QUEUES_URL + `/${storeId}`, { signal });
 
     if (response.status === HttpStatusCode.Ok) {
       setQueues([...response.data]);
@@ -26,6 +61,11 @@ export const getQueues = async (storeId: string) => {
     setIsLoading(false);
 
     if (axios.isAxiosError(error)) {
+      // Handle if the request is cancelled
+      if (error.code === 'ERR_CANCELED') {
+        return;
+      }
+
       if (error.response?.status === HttpStatusCode.NotFound) {
         return true;
       }

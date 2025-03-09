@@ -17,4 +17,5 @@ export const EDIT_STORE_URL = ACCOUNT_SERVICE_URI + '/store/edit';
 export const DEACTIVATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/deactivate';
 
 // Queue Manager Service Endpoints
+export const CREATE_STORE_QUEUE_URL = QUEUE_MGR_SERVICE_URI + '/queue/create';
 export const GET_QUEUES_URL = QUEUE_MGR_SERVICE_URI + '/queue/get';

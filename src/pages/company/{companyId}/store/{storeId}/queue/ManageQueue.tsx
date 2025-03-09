@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import QueueTable from '@/components/queue/QueueTable';
 import { getStore } from '@/actions/store.action';
+import CreateQueueModal from '@/components/queue/CreateQueueModal';
 
 const QueueCard = () => {
   const { storeId } = useParams();
@@ -11,13 +12,19 @@ const QueueCard = () => {
   const store = useStoreStore((state) => state.store);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchStore() {
       if (storeId) {
-        await getStore(storeId);
+        await getStore(storeId, controller.signal);
       }
     }
 
     fetchStore();
+
+    return () => {
+      controller.abort();
+    };
   }, [storeId]);
 
   return (
@@ -27,7 +34,7 @@ const QueueCard = () => {
           {`${company?.name ?? 'Company'} ${store?.alias ?? ''}`}
         </h2>
         <div className='mr-4'>
-          {'<'}Create Button{'>'}
+          <CreateQueueModal />
         </div>
       </div>
 

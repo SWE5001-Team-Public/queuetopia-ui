@@ -43,7 +43,7 @@ export const createCompany = async (company: CreateCompany) => {
   }
 };
 
-export const getCompanies = async (userId: string) => {
+export const getCompanies = async (userId: string, signal?: AbortSignal) => {
   const setIsLoading = useCompanyStore.getState().setIsLoading;
   const setCompanies = useCompanyStore.getState().setCompanies;
   const setError = useCompanyStore.getState().setError;
@@ -53,7 +53,7 @@ export const getCompanies = async (userId: string) => {
     setCompanies([]);
     setError(null);
 
-    const response = await axios.get(GET_COMPANIES_URL + `/${userId}`);
+    const response = await axios.get(GET_COMPANIES_URL + `/${userId}`, { signal });
 
     if (response.status === HttpStatusCode.Ok) {
       setCompanies([...response.data]);
@@ -67,6 +67,11 @@ export const getCompanies = async (userId: string) => {
     setIsLoading(false);
 
     if (axios.isAxiosError(error)) {
+      // Handle if the request is cancelled
+      if (error.code === 'ERR_CANCELED') {
+        return;
+      }
+
       if (error.response?.status === HttpStatusCode.NotFound) {
         return true;
       }
@@ -80,7 +85,7 @@ export const getCompanies = async (userId: string) => {
   }
 };
 
-export const getCompany = async (displayId: string) => {
+export const getCompany = async (displayId: string, signal?: AbortSignal) => {
   const setIsLoading = useCompanyStore.getState().setIsLoading;
   const setCompany = useCompanyStore.getState().setCompany;
   const setError = useCompanyStore.getState().setError;
@@ -91,7 +96,7 @@ export const getCompany = async (displayId: string) => {
     setError(null);
 
     const cId = displayId.substring(1);
-    const response = await axios.get(GET_COMPANY_URL + `/${cId}`);
+    const response = await axios.get(GET_COMPANY_URL + `/${cId}`, { signal });
 
     if (response.status === HttpStatusCode.Ok) {
       setCompany({ ...response.data });
@@ -105,6 +110,11 @@ export const getCompany = async (displayId: string) => {
     setIsLoading(false);
 
     if (axios.isAxiosError(error)) {
+      // Handle if the request is cancelled
+      if (error.code === 'ERR_CANCELED') {
+        return;
+      }
+
       if (error.response?.status === HttpStatusCode.NotFound) {
         return true;
       }
