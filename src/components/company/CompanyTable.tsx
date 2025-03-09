@@ -6,6 +6,8 @@ import { FaArrowUpRightFromSquare } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import EditCompanyModal from './EditCompanyModal';
 import DeleteCompanyButton from './DeleteCompanyButton';
+import Loader from '../Loader';
+import { isEmpty } from 'lodash';
 
 const showEmptyTable = () => {
   return (
@@ -73,15 +75,19 @@ const CompanyTable: React.FC = () => {
 
   useEffect(() => {
     async function fetchCompanies() {
-      await getCompanies(user?.id ?? '');
+      if (user?.id) {
+        await getCompanies(user?.id ?? '');
+      }
     }
 
     fetchCompanies();
-  }, []);
+  }, [user?.id]);
 
   const headers = ['#', 'Company Name', 'UEN', 'Email', 'Actions'];
 
-  if (companies.length === 0) {
+  if (useCompanyStore.getState().isLoading) {
+    return <Loader />;
+  } else if (companies.length === 0 || isEmpty(user)) {
     return showEmptyTable();
   }
 

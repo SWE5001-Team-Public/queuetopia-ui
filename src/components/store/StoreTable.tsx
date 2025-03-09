@@ -8,6 +8,7 @@ import EditStoreModal from './EditStoreModal';
 import DeleteStoreButton from './DeleteStoreButton';
 import { isEmpty } from 'lodash';
 import { Company } from '@/types/Company';
+import Loader from '../Loader';
 
 const showEmptyTable = () => {
   return (
@@ -93,7 +94,9 @@ const StoreTable: React.FC = () => {
 
   const headers = ['#', 'Store Name', 'Alias', 'Actions'];
 
-  if (stores.length === 0 || isEmpty(company)) {
+  if (useCompanyStore.getState().isLoading) {
+    return <Loader />;
+  } else if (stores.length === 0 || isEmpty(company)) {
     return showEmptyTable();
   }
 

@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import { Store } from '@/types/Store';
 import { Queue } from '@/types/Queue';
 import { getQueues } from '@/actions/queue.action';
+import { isEmpty } from 'lodash';
+import Loader from '../Loader';
 
 const showEmptyTable = () => {
   return (
@@ -96,7 +98,9 @@ const QueueTable: React.FC = () => {
     'Actions',
   ];
 
-  if (queues.length === 0) {
+  if (useQueueStore.getState().isLoading) {
+    return <Loader />;
+  } else if (queues.length === 0 || isEmpty(store)) {
     return showEmptyTable();
   }
 
