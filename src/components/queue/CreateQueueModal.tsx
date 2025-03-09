@@ -1,4 +1,4 @@
-import { useStoreStore } from '@/store';
+import { useConfigStore, useStoreStore } from '@/store';
 import { createQueue } from '@/actions/queue.action';
 import React, { useRef } from 'react';
 import { FaPlus } from 'react-icons/fa6';
@@ -6,6 +6,7 @@ import toast from 'react-hot-toast';
 import { CreateStoreQueue } from '@/types/Queue';
 
 const CreateQueueModal: React.FC = () => {
+  const queueTypes = useConfigStore((state) => state.queueTypes);
   const store = useStoreStore((state) => state.store);
 
   const modalRef = useRef<HTMLDialogElement | null>(null);
@@ -88,8 +89,14 @@ const CreateQueueModal: React.FC = () => {
                     >
                       Select type
                     </option>
-                    <option value='Virtual'>Virtual</option>
-                    <option value='Physical'>Physical</option>
+                    {queueTypes.map((type) => (
+                      <option
+                        key={type.key}
+                        value={type.key}
+                      >
+                        {type.value}
+                      </option>
+                    ))}
                   </select>
                 </fieldset>
 
