@@ -11,6 +11,7 @@ interface QueueState {
   setQueue: (queue: Queue | null) => void;
   queues: Queue[];
   setQueues: (queues: Queue[]) => void;
+  reset: () => void;
 }
 
 const useQueueStore = create<QueueState>()(
@@ -25,6 +26,7 @@ const useQueueStore = create<QueueState>()(
         setQueue: (queue: Queue | null) => set({ queue }),
         queues: [],
         setQueues: (queues: Queue[]) => set({ queues }),
+        reset: () => set({ queue: null, queues: [], isLoading: false, error: null }),
       }),
       { name: 'queue-storage' }
     )

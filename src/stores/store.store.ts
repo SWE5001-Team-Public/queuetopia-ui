@@ -11,6 +11,7 @@ interface StoreState {
   setStore: (store: Store | null) => void;
   stores: Store[];
   setStores: (stores: Store[]) => void;
+  reset: () => void;
 }
 
 const useStoreStore = create<StoreState>()(
@@ -25,6 +26,7 @@ const useStoreStore = create<StoreState>()(
         setStore: (store) => set({ store }),
         stores: [],
         setStores: (stores) => set({ stores }),
+        reset: () => set({ store: null, stores: [], isLoading: false, error: null }),
       }),
       { name: 'store-storage' }
     )
