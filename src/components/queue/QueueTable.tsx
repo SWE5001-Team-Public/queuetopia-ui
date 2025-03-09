@@ -55,7 +55,7 @@ const generateTable = (
                     </div>
                   </Link>
                 </td>
-                <td className='min-w-24'>
+                <td className='min-w-16'>
                   <ToggleStatus
                     type='status'
                     queue={queue}
@@ -64,7 +64,12 @@ const generateTable = (
                 <td className='min-w-24'>{queue.capacity}</td>
                 <td className='min-w-24'>{queue.waitingTime} mins</td>
                 <td className='min-w-24'>{queue?.description}</td>
-                <td className='min-w-24'>{queue.deactivated.toString()}</td>
+                <td className='min-w-24'>
+                  <ToggleStatus
+                    type='deactivated'
+                    queue={queue}
+                  />
+                </td>
                 <td>
                   <div className='flex space-x-2'>
                     <EditQueueModal queue={queue} />

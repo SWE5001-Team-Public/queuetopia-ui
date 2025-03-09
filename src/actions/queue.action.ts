@@ -2,11 +2,17 @@ import axios, { HttpStatusCode } from 'axios';
 import { useQueueStore } from '@/store';
 import {
   CREATE_STORE_QUEUE_URL,
+  EDIT_STORE_QUEUE_ACTIVE_STATUS_URL,
   EDIT_STORE_QUEUE_DETAILS_URL,
   EDIT_STORE_QUEUE_STATUS_URL,
   GET_QUEUES_URL,
 } from '@/endpoints';
-import { CreateStoreQueue, EditStoreQueueDetails, EditStoreQueueStatus } from '@/types/Queue';
+import {
+  CreateStoreQueue,
+  EditStoreQueueActiveStatus,
+  EditStoreQueueDetails,
+  EditStoreQueueStatus,
+} from '@/types/Queue';
 
 export const createQueue = async (queue: CreateStoreQueue) => {
   const setIsLoading = useQueueStore.getState().setIsLoading;
@@ -142,8 +148,43 @@ export const toggleQueueStatus = async (queue: EditStoreQueueStatus) => {
   } catch (error: unknown) {
     setIsLoading(false);
     if (axios.isAxiosError(error)) {
-      console.error('Edit store status failed:', error.response?.data || error.message);
-      setError(error.response?.data?.message || 'Edit store status request failed');
+      console.error('Edit store queue status failed:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Edit store queue status request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+    throw error;
+  }
+};
+
+export const toggleQueueActiveStatus = async (queue: EditStoreQueueActiveStatus) => {
+  const setIsLoading = useQueueStore.getState().setIsLoading;
+  const setError = useQueueStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(EDIT_STORE_QUEUE_ACTIVE_STATUS_URL, {
+      id: queue.id,
+      deactivated: queue.deactivated,
+    });
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Ok) {
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error(
+        'Edit store queue active status failed:',
+        error.response?.data || error.message
+      );
+      setError(error.response?.data?.message || 'Edit store queue active status request failed');
     } else {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');

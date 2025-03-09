@@ -23,3 +23,5 @@ export const CREATE_STORE_QUEUE_URL = QUEUE_MGR_SERVICE_URI + '/queue/create';
 export const GET_QUEUES_URL = QUEUE_MGR_SERVICE_URI + '/queue/get';
 export const EDIT_STORE_QUEUE_DETAILS_URL = QUEUE_MGR_SERVICE_URI + '/queue/edit/details';
 export const EDIT_STORE_QUEUE_STATUS_URL = QUEUE_MGR_SERVICE_URI + '/queue/edit/status';
+export const EDIT_STORE_QUEUE_ACTIVE_STATUS_URL =
+  QUEUE_MGR_SERVICE_URI + '/queue/edit/active-status';

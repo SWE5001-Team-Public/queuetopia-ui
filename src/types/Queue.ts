@@ -28,5 +28,9 @@ export type EditStoreQueueDetails = {
 export type EditStoreQueueStatus = {
   id: string;
   status: string;
-  storeId: string;
+};
+
+export type EditStoreQueueActiveStatus = {
+  id: string;
+  deactivated: boolean;
 };
