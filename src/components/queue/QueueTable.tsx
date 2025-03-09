@@ -58,7 +58,7 @@ const generateTable = (
                 <td className='min-w-24'>{queue.capacity}</td>
                 <td className='min-w-24'>{queue.waitingTime} mins</td>
                 <td className='min-w-24'>{queue?.description}</td>
-                <td className='min-w-24'>{queue.deactivated}</td>
+                <td className='min-w-24'>{queue.deactivated.toString()}</td>
                 <td>
                   <div className='flex space-x-2'>
                     <EditQueueModal queue={queue} />
