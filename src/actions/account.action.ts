@@ -1,5 +1,11 @@
 import axios, { HttpStatusCode } from 'axios';
-import { useAccountStore } from '@/store';
+import {
+  useAccountStore,
+  useCompanyStore,
+  useConfigStore,
+  useQueueStore,
+  useStoreStore,
+} from '@/store';
 import { RegisterUser } from '@/types/Account';
 import { GET_PROFILE_URL, LOGIN_URL, REGISTER_URL } from '@/endpoints';
 
@@ -107,6 +113,15 @@ export const getProfile = async (email: string) => {
 };
 
 export const logout = () => {
-  const logout = useAccountStore.getState().logout;
-  logout();
+  const resetAccount = useAccountStore.getState().reset;
+  const resetCompany = useCompanyStore.getState().reset;
+  const resetConfig = useConfigStore.getState().reset;
+  const resetQueue = useQueueStore.getState().reset;
+  const resetStore = useStoreStore.getState().reset;
+
+  resetAccount();
+  resetCompany();
+  resetConfig();
+  resetQueue();
+  resetStore();
 };

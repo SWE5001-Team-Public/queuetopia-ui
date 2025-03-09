@@ -36,11 +36,15 @@ const CreateStoreModal: React.FC = () => {
   };
 
   const handleCreateStore = async (store: CreateStore) => {
-    await toast.promise(createStore(store), {
-      loading: 'Creating store...',
-      success: 'Store created successfully',
-      error: useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.',
-    });
+    await toast.promise(
+      createStore({ ...store, companyId: company?.id ?? '', cId: company?.cId ?? 0 }),
+      {
+        loading: 'Creating store...',
+        success: 'Store created successfully',
+        error:
+          useStoreStore.getState().error ?? 'An unexpected error has occured. Please try again.',
+      }
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -73,7 +77,7 @@ const CreateStoreModal: React.FC = () => {
                 onSubmit={handleSubmit}
               >
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Store Name</legend>
+                  <legend className='fieldset-legend required'>Store Name</legend>
                   <input
                     type='text'
                     className='input w-full'

@@ -6,6 +6,9 @@ import { Link } from 'react-router-dom';
 import { Store } from '@/types/Store';
 import EditStoreModal from './EditStoreModal';
 import DeleteStoreButton from './DeleteStoreButton';
+import { isEmpty } from 'lodash';
+import { Company } from '@/types/Company';
+import Loader from '../Loader';
 
 const showEmptyTable = () => {
   return (
@@ -15,7 +18,7 @@ const showEmptyTable = () => {
   );
 };
 
-const generateTable = (headers: string[], stores: Store[], companyId: number) => {
+const generateTable = (headers: string[], stores: Store[], company: Company) => {
   return (
     <div className='overflow-x-auto'>
       <table className='table'>
@@ -33,7 +36,13 @@ const generateTable = (headers: string[], stores: Store[], companyId: number) =>
                 <th>{index + 1}</th>
                 <td className='min-w-36'>
                   <Link
-                    to={'/company/' + companyId + '/store/manage'}
+                    to={
+                      '/company/' +
+                      company.displayId +
+                      '/store/' +
+                      store.displayId +
+                      '/queue/manage'
+                    }
                     className='flex flex-row items-center gap-2'
                   >
                     {store.name}{' '}
@@ -52,11 +61,11 @@ const generateTable = (headers: string[], stores: Store[], companyId: number) =>
                   <div className='flex space-x-2'>
                     <EditStoreModal
                       store={store}
-                      companyId={companyId}
+                      companyId={company.cId}
                     />
                     <DeleteStoreButton
                       id={store.id}
-                      cId={companyId}
+                      cId={company.cId}
                     />
                   </div>
                 </td>
@@ -74,22 +83,30 @@ const StoreTable: React.FC = () => {
   const stores = useStoreStore((state) => state.stores);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function fetchCompanies() {
       if (company?.cId) {
-        await getStores(company.cId);
+        await getStores(company.cId, controller.signal);
       }
     }
 
     fetchCompanies();
+
+    return () => {
+      controller.abort();
+    };
   }, [company?.cId]);
 
   const headers = ['#', 'Store Name', 'Alias', 'Actions'];
 
-  if (stores.length === 0) {
+  if (useCompanyStore.getState().isLoading) {
+    return <Loader />;
+  } else if (stores.length === 0 || isEmpty(company)) {
     return showEmptyTable();
   }
 
-  return generateTable(headers, stores, company?.cId ?? 0);
+  return generateTable(headers, stores, company);
 };
 
 export default StoreTable;

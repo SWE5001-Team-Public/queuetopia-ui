@@ -11,6 +11,7 @@ interface CompanyState {
   setCompany: (user: Company | null) => void;
   companies: Company[];
   setCompanies: (companies: Company[]) => void;
+  reset: () => void;
 }
 
 const useCompanyStore = create<CompanyState>()(
@@ -25,6 +26,7 @@ const useCompanyStore = create<CompanyState>()(
         setCompany: (company) => set({ company }),
         companies: [],
         setCompanies: (companies) => set({ companies }),
+        reset: () => set({ company: null, companies: [], isLoading: false, error: null }),
       }),
       { name: 'company-storage' }
     )
