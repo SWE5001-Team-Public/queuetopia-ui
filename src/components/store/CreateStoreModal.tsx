@@ -77,7 +77,7 @@ const CreateStoreModal: React.FC = () => {
                 onSubmit={handleSubmit}
               >
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Store Name</legend>
+                  <legend className='fieldset-legend required'>Store Name</legend>
                   <input
                     type='text'
                     className='input w-full'

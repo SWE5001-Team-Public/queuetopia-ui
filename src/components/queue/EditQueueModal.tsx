@@ -89,7 +89,7 @@ const EditQueueModal: React.FC<EditQueueModalProps> = ({ queue }) => {
                 onSubmit={handleSubmit}
               >
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Queue Type</legend>
+                  <legend className='fieldset-legend required'>Queue Type</legend>
                   <select
                     value={formData.queueType}
                     onChange={(e) => onInputChange(e, 'queueType')}
@@ -114,7 +114,7 @@ const EditQueueModal: React.FC<EditQueueModalProps> = ({ queue }) => {
                 </fieldset>
 
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Capacity</legend>
+                  <legend className='fieldset-legend required'>Capacity</legend>
                   <input
                     type='text'
                     className='input validator w-full'
@@ -129,7 +129,7 @@ const EditQueueModal: React.FC<EditQueueModalProps> = ({ queue }) => {
                 </fieldset>
 
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Waiting Time (mins)</legend>
+                  <legend className='fieldset-legend required'>Waiting Time (mins)</legend>
                   <input
                     type='text'
                     className='input validator w-full'

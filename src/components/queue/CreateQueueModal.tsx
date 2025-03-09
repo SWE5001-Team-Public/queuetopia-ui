@@ -31,7 +31,7 @@ const CreateQueueModal: React.FC = () => {
   };
 
   const onInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
     key: string
   ) => {
     e.preventDefault();
@@ -76,7 +76,7 @@ const CreateQueueModal: React.FC = () => {
                 onSubmit={handleSubmit}
               >
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Queue Type</legend>
+                  <legend className='fieldset-legend required'>Queue Type</legend>
                   <select
                     value={formData.queueType}
                     onChange={(e) => onInputChange(e, 'queueType')}
@@ -102,11 +102,11 @@ const CreateQueueModal: React.FC = () => {
 
                 <fieldset className='fieldset'>
                   <legend className='fieldset-legend'>Description</legend>
-                  <input
-                    type='text'
-                    className='input w-full'
+                  <textarea
+                    className='textarea w-full'
                     value={formData.description}
                     onChange={(e) => onInputChange(e, 'description')}
+                    rows={4}
                   />
                 </fieldset>
 

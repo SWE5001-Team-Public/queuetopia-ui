@@ -83,7 +83,7 @@ const EditCompanyModal: React.FC<EditCompanyModalProps> = ({ company }) => {
                 onSubmit={handleSubmit}
               >
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Company Name</legend>
+                  <legend className='fieldset-legend required'>Company Name</legend>
                   <input
                     type='text'
                     className='input w-full'
@@ -97,7 +97,7 @@ const EditCompanyModal: React.FC<EditCompanyModalProps> = ({ company }) => {
                 </fieldset>
 
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>UEN</legend>
+                  <legend className='fieldset-legend required'>UEN</legend>
                   <input
                     type='text'
                     className='input validator w-full'
@@ -113,7 +113,7 @@ const EditCompanyModal: React.FC<EditCompanyModalProps> = ({ company }) => {
                 </fieldset>
 
                 <fieldset className='fieldset'>
-                  <legend className='fieldset-legend'>Email Address</legend>
+                  <legend className='fieldset-legend required'>Email Address</legend>
                   <input
                     type='email'
                     className='input validator w-full'
