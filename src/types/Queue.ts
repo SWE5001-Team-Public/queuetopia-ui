@@ -24,3 +24,9 @@ export type EditStoreQueueDetails = {
   waitingTime: number;
   storeId: string;
 };
+
+export type EditStoreQueueStatus = {
+  id: string;
+  status: string;
+  storeId: string;
+};

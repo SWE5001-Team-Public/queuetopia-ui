@@ -8,6 +8,7 @@ import { getQueues } from '@/actions/queue.action';
 import { isEmpty } from 'lodash';
 import Loader from '../Loader';
 import EditQueueModal from './EditQueueModal';
+import ToggleStatus from './ToggleStatus';
 
 const showEmptyTable = () => {
   return (
@@ -54,7 +55,12 @@ const generateTable = (
                     </div>
                   </Link>
                 </td>
-                <td className='min-w-24'>{queue.status}</td>
+                <td className='min-w-24'>
+                  <ToggleStatus
+                    type='status'
+                    queue={queue}
+                  />
+                </td>
                 <td className='min-w-24'>{queue.capacity}</td>
                 <td className='min-w-24'>{queue.waitingTime} mins</td>
                 <td className='min-w-24'>{queue?.description}</td>
