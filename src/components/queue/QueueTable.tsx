@@ -7,6 +7,7 @@ import { Queue } from '@/types/Queue';
 import { getQueues } from '@/actions/queue.action';
 import { isEmpty } from 'lodash';
 import Loader from '../Loader';
+import EditQueueModal from './EditQueueModal';
 
 const showEmptyTable = () => {
   return (
@@ -60,7 +61,7 @@ const generateTable = (
                 <td className='min-w-24'>{queue.deactivated}</td>
                 <td>
                   <div className='flex space-x-2'>
-                    {'<'}Buttons{'>'}
+                    <EditQueueModal queue={queue} />
                   </div>
                 </td>
               </tr>

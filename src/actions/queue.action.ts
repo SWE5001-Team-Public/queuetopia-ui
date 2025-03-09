@@ -1,7 +1,7 @@
 import axios, { HttpStatusCode } from 'axios';
 import { useQueueStore } from '@/store';
-import { CREATE_STORE_QUEUE_URL, GET_QUEUES_URL } from '@/endpoints';
-import { CreateStoreQueue } from '@/types/Queue';
+import { CREATE_STORE_QUEUE_URL, EDIT_STORE_QUEUE_DETAILS_URL, GET_QUEUES_URL } from '@/endpoints';
+import { CreateStoreQueue, EditStoreQueueDetails } from '@/types/Queue';
 
 export const createQueue = async (queue: CreateStoreQueue) => {
   const setIsLoading = useQueueStore.getState().setIsLoading;
@@ -76,5 +76,41 @@ export const getQueues = async (storeId: string, signal?: AbortSignal) => {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');
     }
+  }
+};
+
+export const editQueueDetails = async (queue: EditStoreQueueDetails) => {
+  const setIsLoading = useQueueStore.getState().setIsLoading;
+  const setError = useQueueStore.getState().setError;
+
+  try {
+    setIsLoading(true);
+    setError(null);
+
+    const response = await axios.post(EDIT_STORE_QUEUE_DETAILS_URL, {
+      id: queue.id,
+      queue_type: queue.queueType,
+      description: queue.description,
+      capacity: queue.capacity,
+      waiting_time: queue.waitingTime,
+    });
+
+    setIsLoading(false);
+    if (response.status === HttpStatusCode.Ok) {
+      await getQueues(queue.storeId);
+      return true;
+    }
+
+    return false;
+  } catch (error: unknown) {
+    setIsLoading(false);
+    if (axios.isAxiosError(error)) {
+      console.error('Edit store failed:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Edit store request failed');
+    } else {
+      console.error('Unexpected error:', error);
+      setError('An unexpected error occurred');
+    }
+    throw error;
   }
 };

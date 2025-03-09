@@ -15,3 +15,12 @@ export type CreateStoreQueue = {
   description?: string;
   storeId: string;
 };
+
+export type EditStoreQueueDetails = {
+  id: string;
+  queueType: string;
+  description?: string;
+  capacity: number;
+  waitingTime: number;
+  storeId: string;
+};
