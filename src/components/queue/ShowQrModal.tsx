@@ -34,7 +34,6 @@ const ShowQrModal: React.FC<ShowQrModalProps> = ({ queueId }) => {
         <div className='modal-box'>
           <div className='flex items-center justify-center'>
             <div className='flex w-full max-w-md flex-col gap-4 rounded-lg p-6'>
-              <h2 className='text-center text-lg font-bold uppercase'>Join Queue QR</h2>
               <div className='flex items-center justify-center'>
                 <QRCode
                   size={256}
@@ -48,7 +47,15 @@ const ShowQrModal: React.FC<ShowQrModalProps> = ({ queueId }) => {
                   Customers can use this QR code to join the queue
                 </p>
               </div>
-              <div className='flex items-center justify-center'>
+              <div className='flex items-center justify-between'>
+                <a
+                  href={`/queue/${queueId}`}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='btn btn-primary'
+                >
+                  New Window
+                </a>
                 <button
                   className='btn btn-neutral'
                   onClick={closeModal}
