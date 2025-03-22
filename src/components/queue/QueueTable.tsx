@@ -9,6 +9,7 @@ import { isEmpty } from 'lodash';
 import Loader from '../Loader';
 import EditQueueModal from './EditQueueModal';
 import ToggleStatus from './ToggleStatus';
+import ShowQrModal from './ShowQrModal';
 
 const showEmptyTable = () => {
   return (
@@ -72,6 +73,7 @@ const generateTable = (
                 </td>
                 <td>
                   <div className='flex space-x-2'>
+                    <ShowQrModal queueId={queue.id} />
                     <EditQueueModal queue={queue} />
                   </div>
                 </td>

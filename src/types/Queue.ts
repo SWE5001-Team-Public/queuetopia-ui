@@ -7,6 +7,7 @@ export type Queue = {
   capacity: number;
   waitingTime: number;
   deactivated: boolean;
+  displayId: string;
   storeId: string;
 };
 
