@@ -25,7 +25,7 @@ const QueueQR = () => {
       {queueId && (
         <QRCode
           size={256}
-          className='h-auto w-1/4 max-w-1/4'
+          className='h-auto w-1/2 max-w-1/2 lg:w-1/4 lg:max-w-1/4'
           value={generateQueueUrl(queueId)}
           viewBox={`0 0 256 256`}
         />
