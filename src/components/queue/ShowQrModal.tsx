@@ -1,3 +1,4 @@
+import { generateQueueUrl } from '@/helper/queue.helper';
 import React, { useRef } from 'react';
 import { FaQrcode } from 'react-icons/fa6';
 import QRCode from 'react-qr-code';
@@ -15,11 +16,6 @@ const ShowQrModal: React.FC<ShowQrModalProps> = ({ queueId }) => {
 
   const closeModal = () => {
     modalRef.current?.close();
-  };
-
-  const generateUrl = (queueId: string) => {
-    const host = `${window.location.protocol}//${window.location.host}`;
-    return `${host}/join-queue/${queueId}`;
   };
 
   return (
@@ -42,8 +38,8 @@ const ShowQrModal: React.FC<ShowQrModalProps> = ({ queueId }) => {
               <div className='flex items-center justify-center'>
                 <QRCode
                   size={256}
-                  style={{ height: 'auto', maxWidth: '100%', width: '100%' }}
-                  value={generateUrl(queueId)}
+                  className='h-auto w-full max-w-full'
+                  value={generateQueueUrl(queueId)}
                   viewBox={`0 0 256 256`}
                 />
               </div>
