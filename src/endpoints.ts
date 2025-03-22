@@ -21,6 +21,7 @@ export const GET_CONFIG_QUEUE_TYPES = QUEUE_MGR_SERVICE_URI + '/config/queue-typ
 export const GET_CONFIG_QUEUE_STATUS = QUEUE_MGR_SERVICE_URI + '/config/queue-status';
 export const CREATE_STORE_QUEUE_URL = QUEUE_MGR_SERVICE_URI + '/queue/create';
 export const GET_QUEUES_URL = QUEUE_MGR_SERVICE_URI + '/queue/get';
+export const GET_QUEUE_DETAILS_URL = QUEUE_MGR_SERVICE_URI + '/queue/details';
 export const EDIT_STORE_QUEUE_DETAILS_URL = QUEUE_MGR_SERVICE_URI + '/queue/edit/details';
 export const EDIT_STORE_QUEUE_STATUS_URL = QUEUE_MGR_SERVICE_URI + '/queue/edit/status';
 export const EDIT_STORE_QUEUE_ACTIVE_STATUS_URL =

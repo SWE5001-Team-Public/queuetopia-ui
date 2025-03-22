@@ -14,6 +14,7 @@ import { ToasterWithLimit } from './ToasterWithLimit';
 import ManageQueues from './pages/company/{companyId}/store/{storeId}/queue/ManageQueue';
 import { useEffect } from 'react';
 import { getQueueStatuses, getQueueTypes } from './actions/config.action';
+import QueueQR from './pages/queue/{queueId}/QueueQR';
 
 function App() {
   // Fetch configs on app load
@@ -40,6 +41,11 @@ function App() {
           <Route
             path='/'
             element={<Home />}
+          />
+
+          <Route
+            path='/queue/:queueId'
+            element={<QueueQR />}
           />
 
           {/* Redirect to profile if logged in */}
