@@ -13,6 +13,7 @@ export const DEACTIVATE_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/deactivate
 export const CREATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/create';
 export const GET_STORES_URL = ACCOUNT_SERVICE_URI + '/store/get';
 export const GET_STORE_URL = ACCOUNT_SERVICE_URI + '/store/details';
+export const GET_STORE_BY_ID_URL = ACCOUNT_SERVICE_URI + '/store/id';
 export const EDIT_STORE_URL = ACCOUNT_SERVICE_URI + '/store/edit';
 export const DEACTIVATE_STORE_URL = ACCOUNT_SERVICE_URI + '/store/deactivate';
 

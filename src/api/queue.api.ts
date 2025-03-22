@@ -1,4 +1,4 @@
-import { GET_QUEUE_DETAILS_URL, GET_STORE_URL } from '@/endpoints';
+import { GET_QUEUE_DETAILS_URL, GET_STORE_BY_ID_URL } from '@/endpoints';
 import { Queue } from '@/types/Queue';
 import { Store } from '@/types/Store';
 import axios, { HttpStatusCode } from 'axios';
@@ -12,7 +12,7 @@ export const fetchQueueDetails = async (queueId: string, signal: AbortSignal): P
   }
 
   const queue = queueResponse.data as Queue;
-  const storeResponse = await axios.get(GET_STORE_URL + `/${queue.storeId}`, {
+  const storeResponse = await axios.get(GET_STORE_BY_ID_URL + `/${queue.storeId}`, {
     signal,
   });
 
