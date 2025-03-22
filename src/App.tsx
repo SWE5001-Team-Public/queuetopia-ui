@@ -12,27 +12,9 @@ import { Tooltip } from 'react-tooltip';
 import ManageStores from './pages/company/{companyId}/stores/ManageStores';
 import { ToasterWithLimit } from './ToasterWithLimit';
 import ManageQueues from './pages/company/{companyId}/store/{storeId}/queue/ManageQueue';
-import { useEffect } from 'react';
-import { getQueueStatuses, getQueueTypes } from './actions/config.action';
 import QueueQR from './pages/queue/{queueId}/QueueQR';
 
 function App() {
-  // Fetch configs on app load
-  useEffect(() => {
-    const controller = new AbortController();
-
-    const fetchConfigQueueTypes = async () => {
-      await getQueueTypes(controller.signal);
-      await getQueueStatuses(controller.signal);
-    };
-
-    fetchConfigQueueTypes();
-
-    return () => {
-      controller.abort();
-    };
-  }, []);
-
   return (
     <>
       <AuthProvider>
