@@ -118,8 +118,8 @@ export const getStore = async (displayId: string, signal?: AbortSignal) => {
         return true;
       }
 
-      console.error('Fail to retrieve companies:', error.response?.data || error.message);
-      setError(error.response?.data?.message || 'Retrieve companies request failed');
+      console.error('Fail to retrieve store:', error.response?.data || error.message);
+      setError(error.response?.data?.message || 'Retrieve store request failed');
     } else {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');
