@@ -45,6 +45,10 @@ const RegisterButton = () => {
 const Home = () => {
   const user = useAccountStore((state) => state.user);
 
+  if (user?.email) {
+    window.location.href = '/profile';
+  }
+
   const renderButtons = () => {
     if (isEmpty(user)) {
       return (
