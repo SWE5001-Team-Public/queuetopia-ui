@@ -42,14 +42,14 @@ const QueueQR = () => {
     <>
       {queueId && (
         <CenteredContainer>
-          <h1 className='text-2xl font-semibold uppercase'>{store?.name ?? 'Store'}</h1>
+          <h1 className='text-2xl font-semibold uppercase lg:text-4xl'>{store?.name ?? 'Store'}</h1>
           <QRCode
             size={256}
             className='h-auto w-1/2 max-w-1/2 lg:w-1/4 lg:max-w-1/4'
             value={generateQueueUrl(queueId)}
             viewBox={`0 0 256 256`}
           />
-          <p>Scan to join the queue</p>
+          <p className='lg:text-2xl'>Scan to join the queue</p>
         </CenteredContainer>
       )}
     </>
