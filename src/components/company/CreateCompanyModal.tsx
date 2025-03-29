@@ -46,7 +46,7 @@ const CreateCompanyModal: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    handleCreateCompany(formData);
+    await handleCreateCompany(formData);
     closeModal();
     e.currentTarget.reset();
   };
