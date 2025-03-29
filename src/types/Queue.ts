@@ -48,3 +48,17 @@ export type JoinQueueResponse = {
   queue_no: number;
   store_id: string;
 };
+
+export type QueueStatus = {
+  id: string;
+  queueNo: number;
+  name: string;
+  mobileNo: string;
+  pax: number;
+  status: string;
+  storeId: string;
+  createdAt: string;
+  updatedAt: string;
+  storeName?: string;
+  alias?: string;
+};

@@ -39,7 +39,7 @@ const JoinQueuePage = () => {
     mutationFn: (queue: JoinQueueFormData) => joinQueue(queue, new AbortController().signal),
     onSuccess: (response) => {
       clearFormData();
-      navigate(`/queue/${response.id}/status`);
+      navigate(`/queue/status/${response.id}`);
     },
   });
 

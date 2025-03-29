@@ -31,3 +31,4 @@ export const EDIT_STORE_QUEUE_ACTIVE_STATUS_URL =
 
 // Queue Service Endpoints
 export const JOIN_QUEUE_URL = QUEUE_SERVICE_URI + '/queue/join';
+export const GET_QUEUE_STATUS_URL = QUEUE_SERVICE_URI + '/queue/status';
