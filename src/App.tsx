@@ -13,6 +13,8 @@ import ManageStores from './pages/company/{companyId}/stores/ManageStores';
 import { ToasterWithLimit } from './ToasterWithLimit';
 import ManageQueues from './pages/company/{companyId}/store/{storeId}/queue/ManageQueue';
 import QueueQR from './pages/queue/{queueId}/QueueQR';
+import JoinQueuePage from './pages/queue/join/JoinQueuePage';
+import QueueStatus from './pages/queue/status/{queueId}/QueueStatus';
 
 function App() {
   return (
@@ -28,6 +30,16 @@ function App() {
           <Route
             path='/queue/:queueId'
             element={<QueueQR />}
+          />
+
+          <Route
+            path='/queue/join/:queueId'
+            element={<JoinQueuePage />}
+          />
+
+          <Route
+            path='/queue/status/:queueId'
+            element={<QueueStatus />}
           />
 
           {/* Redirect to profile if logged in */}

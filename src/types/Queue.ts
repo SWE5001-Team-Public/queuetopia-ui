@@ -35,3 +35,30 @@ export type EditStoreQueueActiveStatus = {
   id: string;
   deactivated: boolean;
 };
+
+export type JoinQueueFormData = {
+  name: string;
+  mobileNo: string;
+  pax: number;
+  storeId: string;
+};
+
+export type JoinQueueResponse = {
+  id: string;
+  queue_no: number;
+  store_id: string;
+};
+
+export type QueueStatus = {
+  id: string;
+  queueNo: number;
+  name: string;
+  mobileNo: string;
+  pax: number;
+  status: string;
+  storeId: string;
+  createdAt: string;
+  updatedAt: string;
+  storeName?: string;
+  alias?: string;
+};
