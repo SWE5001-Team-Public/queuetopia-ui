@@ -1,6 +1,9 @@
-import { fetchQueueDetails } from '@/api/queue.api';
-import { useQuery } from '@tanstack/react-query';
-import { useParams } from 'react-router-dom';
+import { fetchQueueDetails, joinQueue } from '@/api/queue.api';
+import { JoinQueueFormData } from '@/types/Queue';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import React from 'react';
+import toast from 'react-hot-toast';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
   <div className='flex max-h-screen min-h-screen flex-col place-content-center items-center gap-4'>
@@ -8,8 +11,50 @@ const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-const JoinQueue = () => {
+const JoinQueuePage = () => {
+  const defaultFormData: JoinQueueFormData = {
+    name: '',
+    mobileNo: '',
+    pax: 2,
+    storeId: '',
+  };
+  const [formData, setFormData] = React.useState<JoinQueueFormData>(defaultFormData);
+
   const { queueId } = useParams();
+  const navigate = useNavigate();
+
+  const clearFormData = () => {
+    setFormData(defaultFormData);
+  };
+
+  const onInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+    key: string
+  ) => {
+    e.preventDefault();
+    setFormData((prev) => ({ ...prev, [key]: e.target.value }));
+  };
+
+  const joinQueueMutation = useMutation({
+    mutationFn: (queue: JoinQueueFormData) => joinQueue(queue, new AbortController().signal),
+    onSuccess: (response) => {
+      clearFormData();
+      navigate(`/queue/${response.id}/status`);
+    },
+  });
+
+  const handleJoinQueue = async (queue: JoinQueueFormData) => {
+    await toast.promise(joinQueueMutation.mutateAsync({ ...queue, storeId: store?.id ?? '' }), {
+      loading: 'Joining the queue...',
+      success: 'Successfully joined the queue!',
+      error: 'Failed to join the queue. Please try again.',
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    await handleJoinQueue(formData);
+  };
 
   const {
     data: store,
@@ -47,7 +92,7 @@ const JoinQueue = () => {
               </h2>
               <form
                 className='mt-4'
-                // onSubmit={handleSubmit}
+                onSubmit={handleSubmit}
               >
                 <fieldset className='fieldset'>
                   <legend className='fieldset-legend required'>Your Name</legend>
@@ -55,8 +100,8 @@ const JoinQueue = () => {
                     type='text'
                     className='input w-full'
                     placeholder='John Doe'
-                    // value={formData.name}
-                    // onChange={(e) => onInputChange(e, 'name')}
+                    value={formData.name}
+                    onChange={(e) => onInputChange(e, 'name')}
                     pattern='^.+$'
                     required
                   />
@@ -72,8 +117,8 @@ const JoinQueue = () => {
                       inputMode='numeric'
                       className='grow'
                       placeholder='98765432'
-                      // value={formData.mobile}
-                      // onChange={(e) => onInputChange(e, 'mobile')}
+                      value={formData.mobileNo}
+                      onChange={(e) => onInputChange(e, 'mobileNo')}
                       pattern='^(?:[89]\d{7})$'
                       maxLength={8}
                       required
@@ -91,8 +136,8 @@ const JoinQueue = () => {
                     className='input validator w-full'
                     min={1}
                     max={10}
-                    // value={formData.pax}
-                    // onChange={(e) => onInputChange(e, 'pax')}
+                    value={formData.pax}
+                    onChange={(e) => onInputChange(e, 'pax')}
                     required
                   />
                   <div className='validator-hint hidden'>
@@ -115,4 +160,4 @@ const JoinQueue = () => {
   );
 };
 
-export default JoinQueue;
+export default JoinQueuePage;
