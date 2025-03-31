@@ -3,6 +3,7 @@ import {
   GET_RESERVATION_STATUS_URL,
   GET_STORE_BY_ID_URL,
   CREATE_RESERVATION_URL,
+  GET_RESERVATION_WAITING_TIME_URL,
 } from '@/endpoints';
 import {
   EditQueueStatusResponse,
@@ -83,4 +84,20 @@ export const cancelReservation = async (
   }
 
   return response.data as EditQueueStatusResponse;
+};
+
+export const fetchAvgWaitingTime = async (
+  queueId: string,
+  signal: AbortSignal
+): Promise<number> => {
+  const queueResponse = await axios.get(GET_RESERVATION_WAITING_TIME_URL + `/${queueId}`, {
+    signal,
+  });
+
+  if (queueResponse.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch queue status:', queueResponse.data);
+    return 0;
+  }
+
+  return queueResponse.data / 60; // Convert seconds to minutes
 };

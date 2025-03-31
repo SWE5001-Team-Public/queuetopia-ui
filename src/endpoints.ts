@@ -33,3 +33,4 @@ export const EDIT_STORE_QUEUE_ACTIVE_STATUS_URL =
 export const CREATE_RESERVATION_URL = QUEUE_SERVICE_URI + '/reservation/join';
 export const GET_RESERVATION_STATUS_URL = QUEUE_SERVICE_URI + '/reservation/status';
 export const EDIT_RESERVATION_STATUS_URL = QUEUE_SERVICE_URI + '/reservation/status/edit';
+export const GET_RESERVATION_WAITING_TIME_URL = QUEUE_SERVICE_URI + '/reservation/waiting-time';

@@ -1,4 +1,4 @@
-import { fetchReservationStatus } from '@/api/reservation.api';
+import { fetchAvgWaitingTime, fetchReservationStatus } from '@/api/reservation.api';
 import CancelReservationButton from '@/components/reservation/CancelReservationButton';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -15,14 +15,28 @@ const ReservationStatusPage = () => {
 
   const {
     data: queue,
-    error,
-    isLoading,
+    error: queueError,
+    isLoading: queueLoading,
   } = useQuery({
     queryKey: ['queue', queueId],
     queryFn: ({ signal }: { signal: AbortSignal }) => fetchReservationStatus(queueId ?? '', signal),
+    enabled: !!queueId, // Only run this query when queueId is available
   });
 
-  if (isLoading) {
+  const {
+    data: avgWaitingTime,
+    error: avgWaitingTimeError,
+    isLoading: avgWaitingTimeLoading,
+  } = useQuery({
+    queryKey: ['avgWaitTime', queueId],
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      fetchAvgWaitingTime(queue?.queueId ?? '', signal),
+    refetchInterval: 10000, // Refetch every 10 seconds
+    refetchIntervalInBackground: true,
+    enabled: !!queue?.queueId, // Only run this query when queue.queueId is available
+  });
+
+  if (queueLoading || avgWaitingTimeLoading) {
     return (
       <CenteredContainer>
         <h1 className='text-2xl font-semibold uppercase'>Loading...</h1>
@@ -30,7 +44,7 @@ const ReservationStatusPage = () => {
     );
   }
 
-  if (error) {
+  if (queueError || avgWaitingTimeError) {
     return (
       <CenteredContainer>
         <h1 className='text-2xl font-semibold uppercase'>Error</h1>
@@ -41,6 +55,14 @@ const ReservationStatusPage = () => {
   const formatQueueNumber = (alias?: string, queueNo?: number): string => {
     if (!queueNo) return '';
     return alias ? `${alias}-${queueNo}` : `${queueNo}`;
+  };
+
+  const formatEstWaitTime = (waitTime?: number) => {
+    return (
+      <div className='flex flex-col items-center pt-4 text-sm'>
+        <div>Estimated wait: {waitTime ? `${Math.round(waitTime)} mins` : 'Calculating...'}</div>
+      </div>
+    );
   };
 
   const formatDateTime = (dateString?: string | null) => {
@@ -68,6 +90,7 @@ const ReservationStatusPage = () => {
             </div>
           </div>
           <div>Pax: {queue?.pax}</div>
+          {formatEstWaitTime(avgWaitingTime)}
           {formatDateTime(queue?.createdAt)}
           <CancelReservationButton queue={queue} />
         </CenteredContainer>
