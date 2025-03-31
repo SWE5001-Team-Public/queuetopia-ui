@@ -40,7 +40,7 @@ const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue
       className='btn btn-error btn-wide mt-8'
       onClick={handleCancelQueue}
     >
-      Cancel Ticket
+      Cancel Reservation
     </button>
   );
 };
