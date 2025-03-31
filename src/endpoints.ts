@@ -30,5 +30,6 @@ export const EDIT_STORE_QUEUE_ACTIVE_STATUS_URL =
   QUEUE_MGR_SERVICE_URI + '/queue/edit/active-status';
 
 // Queue Service Endpoints
-export const JOIN_QUEUE_URL = QUEUE_SERVICE_URI + '/queue/join';
-export const GET_QUEUE_STATUS_URL = QUEUE_SERVICE_URI + '/queue/status';
+export const CREATE_RESERVATION_URL = QUEUE_SERVICE_URI + '/reservation/join';
+export const GET_RESERVATION_STATUS_URL = QUEUE_SERVICE_URI + '/reservation/status';
+export const EDIT_RESERVATION_STATUS_URL = QUEUE_SERVICE_URI + '/reservation/status/edit';
