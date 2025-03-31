@@ -76,6 +76,18 @@ const ReservationStatusPage = () => {
     );
   };
 
+  const generateStatusBadge = (status: string) => {
+    const statusMap: Record<string, string> = {
+      Waiting: 'badge-info',
+      Called: 'badge-success',
+      Missed: 'badge-warning',
+      Seated: 'badge-success',
+      Cancelled: 'badge-error',
+    };
+    const statusClass = statusMap[status] || 'badge-neutral';
+    return <div className={`badge badge-soft ${statusClass} uppercase`}>{status}</div>;
+  };
+
   return (
     <>
       {queueId && (
@@ -84,9 +96,10 @@ const ReservationStatusPage = () => {
             {reservation?.storeName ?? 'Store'}
           </h1>
           <div className='flex flex-col items-center pt-4'>
-            <div className='text-sm font-semibold'>Status: {reservation?.status ?? 'Unknown'}</div>
-            <div className='pt-8 text-sm font-semibold'>Your Queue:</div>
-            <div className='text-5xl font-semibold'>
+            <div className='font-semibold'>
+              {generateStatusBadge(reservation?.status ?? 'Unknown')}
+            </div>
+            <div className='pt-4 text-5xl font-semibold'>
               {formatQueueNumber(reservation?.alias, reservation?.queueNo)}
             </div>
           </div>

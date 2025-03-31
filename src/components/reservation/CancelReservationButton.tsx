@@ -35,6 +35,11 @@ const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue
       );
     }
   };
+
+  if (queue?.status !== 'Waiting') {
+    return null;
+  }
+
   return (
     <button
       className='btn btn-error btn-wide mt-8'
