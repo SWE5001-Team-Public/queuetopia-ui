@@ -17,6 +17,7 @@ const JoinQueuePage = () => {
     mobileNo: '',
     pax: 2,
     storeId: '',
+    queueId: '',
   };
   const [formData, setFormData] = React.useState<JoinQueueFormData>(defaultFormData);
 
@@ -44,11 +45,14 @@ const JoinQueuePage = () => {
   });
 
   const handleJoinQueue = async (queue: JoinQueueFormData) => {
-    await toast.promise(joinQueueMutation.mutateAsync({ ...queue, storeId: store?.id ?? '' }), {
-      loading: 'Joining the queue...',
-      success: 'Successfully joined the queue!',
-      error: 'Failed to join the queue. Please try again.',
-    });
+    await toast.promise(
+      joinQueueMutation.mutateAsync({ ...queue, storeId: store?.id ?? '', queueId: queueId ?? '' }),
+      {
+        loading: 'Joining the queue...',
+        success: 'Successfully joined the queue!',
+        error: 'Failed to join the queue. Please try again.',
+      }
+    );
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {

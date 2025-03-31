@@ -41,6 +41,7 @@ export type JoinQueueFormData = {
   mobileNo: string;
   pax: number;
   storeId: string;
+  queueId: string;
 };
 
 export type JoinQueueResponse = {
@@ -56,6 +57,7 @@ export type QueueStatus = {
   mobileNo: string;
   pax: number;
   status: string;
+  queueId: string;
   storeId: string;
   createdAt: string;
   updatedAt: string;

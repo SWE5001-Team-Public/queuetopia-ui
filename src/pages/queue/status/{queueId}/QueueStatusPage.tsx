@@ -1,4 +1,5 @@
 import { fetchQueueStatus } from '@/api/queue.api';
+import CancelReservationButton from '@/components/reservation/CancelReservationButton';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { useParams } from 'react-router-dom';
@@ -9,7 +10,7 @@ const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-const QueueStatus = () => {
+const QueueStatusPage = () => {
   const { queueId } = useParams();
 
   const {
@@ -68,10 +69,11 @@ const QueueStatus = () => {
           </div>
           <div>Pax: {queue?.pax}</div>
           {formatDateTime(queue?.createdAt)}
+          <CancelReservationButton queue={queue} />
         </CenteredContainer>
       )}
     </>
   );
 };
 
-export default QueueStatus;
+export default QueueStatusPage;
