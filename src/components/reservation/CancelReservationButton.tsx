@@ -11,7 +11,7 @@ interface CancelReservationButtonProps {
 const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue }) => {
   const navigate = useNavigate();
 
-  const cancelQueueMutation = useMutation({
+  const cancelReservationMutation = useMutation({
     mutationFn: (queue: EditReservationStatus) =>
       cancelReservation(queue, new AbortController().signal),
     onSuccess: (response) => {
@@ -23,7 +23,7 @@ const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue
     e.preventDefault();
     if (queue) {
       await toast.promise(
-        cancelQueueMutation.mutateAsync({
+        cancelReservationMutation.mutateAsync({
           id: queue.id,
           status: 'Cancelled',
         }),
