@@ -1,5 +1,6 @@
-import { fetchQueueDetails, joinQueue } from '@/api/queue.api';
-import { JoinQueueFormData } from '@/types/Queue';
+import { fetchQueueDetails } from '@/api/queue.api';
+import { createReservation } from '@/api/reservation.api';
+import { CreateReservationFormData } from '@/types/Reservation';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import React from 'react';
 import toast from 'react-hot-toast';
@@ -11,15 +12,15 @@ const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-const JoinQueuePage = () => {
-  const defaultFormData: JoinQueueFormData = {
+const ReservationPage = () => {
+  const defaultFormData: CreateReservationFormData = {
     name: '',
     mobileNo: '',
     pax: 2,
     storeId: '',
     queueId: '',
   };
-  const [formData, setFormData] = React.useState<JoinQueueFormData>(defaultFormData);
+  const [formData, setFormData] = React.useState<CreateReservationFormData>(defaultFormData);
 
   const { queueId } = useParams();
   const navigate = useNavigate();
@@ -36,17 +37,22 @@ const JoinQueuePage = () => {
     setFormData((prev) => ({ ...prev, [key]: e.target.value }));
   };
 
-  const joinQueueMutation = useMutation({
-    mutationFn: (queue: JoinQueueFormData) => joinQueue(queue, new AbortController().signal),
+  const createReservationMutation = useMutation({
+    mutationFn: (reservation: CreateReservationFormData) =>
+      createReservation(reservation, new AbortController().signal),
     onSuccess: (response) => {
       clearFormData();
       navigate(`/queue/status/${response.id}`);
     },
   });
 
-  const handleJoinQueue = async (queue: JoinQueueFormData) => {
+  const handleJoinQueue = async (reservation: CreateReservationFormData) => {
     await toast.promise(
-      joinQueueMutation.mutateAsync({ ...queue, storeId: store?.id ?? '', queueId: queueId ?? '' }),
+      createReservationMutation.mutateAsync({
+        ...reservation,
+        storeId: store?.id ?? '',
+        queueId: queueId ?? '',
+      }),
       {
         loading: 'Joining the queue...',
         success: 'Successfully joined the queue!',
@@ -164,4 +170,4 @@ const JoinQueuePage = () => {
   );
 };
 
-export default JoinQueuePage;
+export default ReservationPage;

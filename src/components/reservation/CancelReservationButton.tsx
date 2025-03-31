@@ -1,19 +1,19 @@
-import { cancelQueue } from '@/api/queue.api';
-import { QueueStatus } from '@/types/Queue';
-import { EditReservationStatus } from '@/types/Reservation';
+import { cancelReservation } from '@/api/reservation.api';
+import { EditReservationStatus, ReservationStatus } from '@/types/Reservation';
 import { useMutation } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 
 interface CancelReservationButtonProps {
-  queue: QueueStatus | undefined;
+  queue: ReservationStatus | undefined;
 }
 
 const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue }) => {
   const navigate = useNavigate();
 
-  const cancelQueueMutation = useMutation({
-    mutationFn: (queue: EditReservationStatus) => cancelQueue(queue, new AbortController().signal),
+  const cancelReservationMutation = useMutation({
+    mutationFn: (queue: EditReservationStatus) =>
+      cancelReservation(queue, new AbortController().signal),
     onSuccess: (response) => {
       navigate(`/queue/join/${response.queueId}`);
     },
@@ -23,7 +23,7 @@ const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue
     e.preventDefault();
     if (queue) {
       await toast.promise(
-        cancelQueueMutation.mutateAsync({
+        cancelReservationMutation.mutateAsync({
           id: queue.id,
           status: 'Cancelled',
         }),
