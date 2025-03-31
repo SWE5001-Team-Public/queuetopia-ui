@@ -14,9 +14,9 @@ const ReservationStatusPage = () => {
   const { queueId } = useParams();
 
   const {
-    data: queue,
-    error: queueError,
-    isLoading: queueLoading,
+    data: reservation,
+    error: reservationError,
+    isLoading: reservationLoading,
   } = useQuery({
     queryKey: ['queue', queueId],
     queryFn: ({ signal }: { signal: AbortSignal }) => fetchReservationStatus(queueId ?? '', signal),
@@ -30,13 +30,13 @@ const ReservationStatusPage = () => {
   } = useQuery({
     queryKey: ['avgWaitTime', queueId],
     queryFn: ({ signal }: { signal: AbortSignal }) =>
-      fetchAvgWaitingTime(queue?.queueId ?? '', signal),
+      fetchAvgWaitingTime(reservation?.queueId ?? '', signal),
     refetchInterval: 10000, // Refetch every 10 seconds
     refetchIntervalInBackground: true,
-    enabled: !!queue?.queueId, // Only run this query when queue.queueId is available
+    enabled: !!reservation?.queueId, // Only run this query when reservation.queueId is available
   });
 
-  if (queueLoading || avgWaitingTimeLoading) {
+  if (reservationLoading || avgWaitingTimeLoading) {
     return (
       <CenteredContainer>
         <h1 className='text-2xl font-semibold uppercase'>Loading...</h1>
@@ -44,7 +44,7 @@ const ReservationStatusPage = () => {
     );
   }
 
-  if (queueError || avgWaitingTimeError) {
+  if (reservationError || avgWaitingTimeError) {
     return (
       <CenteredContainer>
         <h1 className='text-2xl font-semibold uppercase'>Error</h1>
@@ -59,7 +59,7 @@ const ReservationStatusPage = () => {
 
   const formatEstWaitTime = (waitTime?: number) => {
     return (
-      <div className='flex flex-col items-center pt-4 text-sm'>
+      <div className='flex flex-col items-center pt-4 text-sm font-semibold'>
         <div>Estimated wait: {waitTime ? `${Math.round(waitTime)} mins` : 'Calculating...'}</div>
       </div>
     );
@@ -81,18 +81,19 @@ const ReservationStatusPage = () => {
       {queueId && (
         <CenteredContainer>
           <h1 className='text-2xl font-semibold uppercase lg:text-4xl'>
-            {queue?.storeName ?? 'Store'}
+            {reservation?.storeName ?? 'Store'}
           </h1>
           <div className='flex flex-col items-center pt-4'>
-            <div className='text-sm font-semibold'>Your Queue:</div>
+            <div className='text-sm font-semibold'>Status: {reservation?.status ?? 'Unknown'}</div>
+            <div className='pt-8 text-sm font-semibold'>Your Queue:</div>
             <div className='text-5xl font-semibold'>
-              {formatQueueNumber(queue?.alias, queue?.queueNo)}
+              {formatQueueNumber(reservation?.alias, reservation?.queueNo)}
             </div>
           </div>
-          <div>Pax: {queue?.pax}</div>
           {formatEstWaitTime(avgWaitingTime)}
-          {formatDateTime(queue?.createdAt)}
-          <CancelReservationButton queue={queue} />
+          <div>Pax: {reservation?.pax}</div>
+          {formatDateTime(reservation?.createdAt)}
+          <CancelReservationButton queue={reservation} />
         </CenteredContainer>
       )}
     </>

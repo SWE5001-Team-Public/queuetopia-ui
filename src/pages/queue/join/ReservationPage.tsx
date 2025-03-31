@@ -38,18 +38,18 @@ const ReservationPage = () => {
   };
 
   const createReservationMutation = useMutation({
-    mutationFn: (queue: CreateReservationFormData) =>
-      createReservation(queue, new AbortController().signal),
+    mutationFn: (reservation: CreateReservationFormData) =>
+      createReservation(reservation, new AbortController().signal),
     onSuccess: (response) => {
       clearFormData();
       navigate(`/queue/status/${response.id}`);
     },
   });
 
-  const handleJoinQueue = async (queue: CreateReservationFormData) => {
+  const handleJoinQueue = async (reservation: CreateReservationFormData) => {
     await toast.promise(
       createReservationMutation.mutateAsync({
-        ...queue,
+        ...reservation,
         storeId: store?.id ?? '',
         queueId: queueId ?? '',
       }),
