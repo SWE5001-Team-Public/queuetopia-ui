@@ -1,0 +1,86 @@
+import {
+  EDIT_RESERVATION_STATUS_URL,
+  GET_RESERVATION_STATUS_URL,
+  GET_STORE_BY_ID_URL,
+  CREATE_RESERVATION_URL,
+} from '@/endpoints';
+import {
+  EditQueueStatusResponse,
+  EditReservationStatus,
+  CreateReservationFormData,
+  CreateReservationResponse,
+  ReservationStatus,
+} from '@/types/Reservation';
+import axios, { HttpStatusCode } from 'axios';
+
+export const createReservation = async (
+  queue: CreateReservationFormData,
+  signal: AbortSignal
+): Promise<CreateReservationResponse> => {
+  const response = await axios.post(
+    CREATE_RESERVATION_URL,
+    {
+      name: queue.name,
+      mobile_no: queue.mobileNo,
+      pax: queue.pax,
+      store_id: queue.storeId,
+      queue_id: queue.queueId,
+    },
+    { signal }
+  );
+
+  if (response.status !== HttpStatusCode.Created) {
+    console.error('Failed to join queue:', response.data);
+    return {} as CreateReservationResponse;
+  }
+
+  return response.data as CreateReservationResponse;
+};
+
+export const fetchReservationStatus = async (
+  queueId: string,
+  signal: AbortSignal
+): Promise<ReservationStatus> => {
+  const queueResponse = await axios.get(GET_RESERVATION_STATUS_URL + `/${queueId}`, { signal });
+
+  if (queueResponse.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch queue status:', queueResponse.data);
+    return {} as ReservationStatus;
+  }
+
+  const storeResponse = await axios.get(GET_STORE_BY_ID_URL + `/${queueResponse.data.storeId}`, {
+    signal,
+  });
+
+  if (storeResponse.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch queue details:', storeResponse.data);
+    return {} as ReservationStatus;
+  }
+
+  return {
+    ...queueResponse.data,
+    storeName: storeResponse.data.name,
+    alias: storeResponse.data.alias,
+  } as ReservationStatus;
+};
+
+export const cancelReservation = async (
+  queue: EditReservationStatus,
+  signal: AbortSignal
+): Promise<EditQueueStatusResponse> => {
+  const response = await axios.post(
+    EDIT_RESERVATION_STATUS_URL,
+    {
+      id: queue.id,
+      status: queue.status,
+    },
+    { signal }
+  );
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to cancel queue:', response.data);
+    return {} as EditQueueStatusResponse;
+  }
+
+  return response.data as EditQueueStatusResponse;
+};

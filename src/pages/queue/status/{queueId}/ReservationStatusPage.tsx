@@ -1,4 +1,4 @@
-import { fetchQueueStatus } from '@/api/queue.api';
+import { fetchReservationStatus } from '@/api/reservation.api';
 import CancelReservationButton from '@/components/reservation/CancelReservationButton';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
@@ -10,7 +10,7 @@ const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
   </div>
 );
 
-const QueueStatusPage = () => {
+const ReservationStatusPage = () => {
   const { queueId } = useParams();
 
   const {
@@ -19,7 +19,7 @@ const QueueStatusPage = () => {
     isLoading,
   } = useQuery({
     queryKey: ['queue', queueId],
-    queryFn: ({ signal }: { signal: AbortSignal }) => fetchQueueStatus(queueId ?? '', signal),
+    queryFn: ({ signal }: { signal: AbortSignal }) => fetchReservationStatus(queueId ?? '', signal),
   });
 
   if (isLoading) {
@@ -76,4 +76,4 @@ const QueueStatusPage = () => {
   );
 };
 
-export default QueueStatusPage;
+export default ReservationStatusPage;
