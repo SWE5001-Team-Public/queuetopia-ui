@@ -95,7 +95,7 @@ export const fetchAvgWaitingTime = async (
   });
 
   if (queueResponse.status !== HttpStatusCode.Ok) {
-    console.error('Failed to fetch queue status:', queueResponse.data);
+    console.error('Failed to fetch waiting time:', queueResponse.data);
     return 0;
   }
 
