@@ -25,7 +25,7 @@ const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue
       await toast.promise(
         cancelReservationMutation.mutateAsync({
           id: queue.id,
-          status: 'Cancelled',
+          status: queue.status, // Status controlled by the API method
         }),
         {
           loading: 'Cancelling your reservation...',
@@ -36,7 +36,7 @@ const CancelReservationButton: React.FC<CancelReservationButtonProps> = ({ queue
     }
   };
 
-  if (queue?.status !== 'Waiting') {
+  if (['Seated', 'Cancelled'].includes(queue?.status ?? '')) {
     return null;
   }
 

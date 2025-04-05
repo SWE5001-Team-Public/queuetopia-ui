@@ -6,6 +6,9 @@ import { useQuery } from '@tanstack/react-query';
 import { fetchWaitlist } from '@/api/reservation.api';
 import { Reservation } from '@/types/Reservation';
 import { fetchStore } from '@/api/store.api';
+import CallButton from './CallButton';
+import MissButton from './MissButton';
+import SeatButton from './SeatButton';
 
 const formatQueueNumber = (alias?: string, queueNo?: number): string => {
   if (!queueNo) return '';
@@ -37,12 +40,17 @@ const generateTable = (headers: string[], reservations: Reservation[], alias: st
               <tr key={reservation.id}>
                 <th className='min-w-24'>{formatQueueNumber(alias, reservation.queueNo)}</th>
                 <td>
-                  <div className='flex space-x-2'></div>
+                  <div className='flex space-x-2'>
+                    <CallButton reservation={reservation} />
+                    <MissButton reservation={reservation} />
+                    <SeatButton reservation={reservation} />
+                  </div>
                 </td>
                 <td className='min-w-24'>{reservation.status}</td>
                 <td className='min-w-24'>{reservation.name}</td>
                 <td className='min-w-24'>{reservation.pax}</td>
                 <td className='min-w-36'>+65 {reservation.mobileNo}</td>
+                <td className='min-w-36'></td>
               </tr>
             );
           })}
@@ -69,7 +77,7 @@ const ReservationTable: React.FC<ReservationTableProps> = ({ storeId, queueId })
     enabled: !!queueId,
   });
 
-  const headers = ['#', 'Actions', 'Status', 'Name', 'Pax', 'Contact'];
+  const headers = ['#', '', 'Status', 'Name', 'Pax', 'Contact', 'Called At'];
 
   if (useQueueStore.getState().isLoading) {
     return <Loader />;

@@ -68,7 +68,7 @@ export const fetchReservationStatus = async (
   } as ReservationStatus;
 };
 
-export const cancelReservation = async (
+export const editReservation = async (
   queue: EditReservationStatus,
   signal: AbortSignal
 ): Promise<EditQueueStatusResponse> => {
@@ -77,6 +77,27 @@ export const cancelReservation = async (
     {
       id: queue.id,
       status: queue.status,
+    },
+    { signal }
+  );
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to edit reservation:', response.data);
+    return {} as EditQueueStatusResponse;
+  }
+
+  return response.data as EditQueueStatusResponse;
+};
+
+export const cancelReservation = async (
+  queue: EditReservationStatus,
+  signal: AbortSignal
+): Promise<EditQueueStatusResponse> => {
+  const response = await axios.post(
+    EDIT_RESERVATION_STATUS_URL,
+    {
+      id: queue.id,
+      status: 'Cancelled',
     },
     { signal }
   );
@@ -112,7 +133,10 @@ export const fetchWaitlist = async (qId: string, signal: AbortSignal): Promise<R
     return [] as Reservation[];
   }
 
-  const response = await axios.get(GET_RESERVATION_WAIT_LIST_URL + `/${queueId}`, { signal });
+  const response = await axios.get(
+    GET_RESERVATION_WAIT_LIST_URL + `/${queueId}?status=Waiting,Called,Cancelled,Missed`,
+    { signal }
+  );
 
   if (response.status !== HttpStatusCode.Ok) {
     console.error('Failed to fetch waitlist:', response.data);
