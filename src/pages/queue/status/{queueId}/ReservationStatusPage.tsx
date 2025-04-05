@@ -20,6 +20,8 @@ const ReservationStatusPage = () => {
   } = useQuery({
     queryKey: ['queue', queueId],
     queryFn: ({ signal }: { signal: AbortSignal }) => fetchReservationStatus(queueId ?? '', signal),
+    refetchInterval: 1000, // Refetch every second
+    refetchIntervalInBackground: true,
     enabled: !!queueId, // Only run this query when queueId is available
   });
 

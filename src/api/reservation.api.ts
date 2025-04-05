@@ -4,6 +4,7 @@ import {
   GET_STORE_BY_ID_URL,
   CREATE_RESERVATION_URL,
   GET_RESERVATION_WAITING_TIME_URL,
+  GET_RESERVATION_WAIT_LIST_URL,
 } from '@/endpoints';
 import {
   EditQueueStatusResponse,
@@ -11,8 +12,10 @@ import {
   CreateReservationFormData,
   CreateReservationResponse,
   ReservationStatus,
+  Reservation,
 } from '@/types/Reservation';
 import axios, { HttpStatusCode } from 'axios';
+import { fetchQueueId } from './queue.api';
 
 export const createReservation = async (
   queue: CreateReservationFormData,
@@ -65,7 +68,7 @@ export const fetchReservationStatus = async (
   } as ReservationStatus;
 };
 
-export const cancelReservation = async (
+export const editReservation = async (
   queue: EditReservationStatus,
   signal: AbortSignal
 ): Promise<EditQueueStatusResponse> => {
@@ -74,6 +77,27 @@ export const cancelReservation = async (
     {
       id: queue.id,
       status: queue.status,
+    },
+    { signal }
+  );
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to edit reservation:', response.data);
+    return {} as EditQueueStatusResponse;
+  }
+
+  return response.data as EditQueueStatusResponse;
+};
+
+export const cancelReservation = async (
+  queue: EditReservationStatus,
+  signal: AbortSignal
+): Promise<EditQueueStatusResponse> => {
+  const response = await axios.post(
+    EDIT_RESERVATION_STATUS_URL,
+    {
+      id: queue.id,
+      status: 'Cancelled',
     },
     { signal }
   );
@@ -100,4 +124,24 @@ export const fetchAvgWaitingTime = async (
   }
 
   return queueResponse.data / 60; // Convert seconds to minutes
+};
+
+export const fetchWaitlist = async (qId: string, signal: AbortSignal): Promise<Reservation[]> => {
+  const queueId = await fetchQueueId(qId, signal);
+
+  if (!queueId) {
+    return [] as Reservation[];
+  }
+
+  const response = await axios.get(
+    GET_RESERVATION_WAIT_LIST_URL + `/${queueId}?status=Waiting,Called,Cancelled,Missed`,
+    { signal }
+  );
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch waitlist:', response.data);
+    return [] as Reservation[];
+  }
+
+  return response.data as Reservation[];
 };

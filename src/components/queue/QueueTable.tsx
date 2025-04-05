@@ -23,7 +23,7 @@ const generateTable = (
   headers: string[],
   queues: Queue[],
   store: Store | null,
-  companyId: number = 0
+  companyId: string
 ) => {
   return (
     <div className='overflow-x-auto'>
@@ -42,14 +42,22 @@ const generateTable = (
                 <th>{index + 1}</th>
                 <td className='min-w-36'>
                   <Link
-                    to={'/company/' + companyId + '/store/' + store?.sId}
+                    to={
+                      '/company/' +
+                      companyId +
+                      '/store/' +
+                      store?.displayId +
+                      '/queue/' +
+                      queue?.displayId +
+                      '/reservation/manage'
+                    }
                     className='flex flex-row items-center gap-2'
                   >
                     {queue.queueType}{' '}
                     <div className='min-w-4'>
                       <FaArrowUpRightFromSquare
                         data-tooltip-id='tooltip'
-                        data-tooltip-content='Manage Queue'
+                        data-tooltip-content='Manage Reservation'
                         data-tooltip-place='right'
                         size={14}
                       />
@@ -124,7 +132,7 @@ const QueueTable: React.FC = () => {
     return showEmptyTable();
   }
 
-  return generateTable(headers, queues, store, company?.cId);
+  return generateTable(headers, queues, store, company?.displayId ?? '');
 };
 
 export default QueueTable;
