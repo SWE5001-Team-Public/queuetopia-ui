@@ -15,6 +15,7 @@ import ManageQueues from './pages/company/{companyId}/store/{storeId}/queue/Mana
 import QueueQR from './pages/queue/{queueId}/QueueQR';
 import ReservationPage from './pages/queue/join/ReservationPage';
 import ReservationStatusPage from './pages/queue/status/{queueId}/ReservationStatusPage';
+import ManageReservation from './pages/company/{companyId}/store/{storeId}/queue/{queueId}/ManageReservation';
 
 function App() {
   return (
@@ -76,6 +77,11 @@ function App() {
               <Route
                 path='/company/:companyId/store/:storeId/queue/manage'
                 element={<ManageQueues />}
+              />
+
+              <Route
+                path='/company/:companyId/store/:storeId/queue/:queueId/reservation/manage'
+                element={<ManageReservation />}
               />
             </Route>
           </Route>

@@ -48,7 +48,8 @@ const generateTable = (
                       '/store/' +
                       store?.displayId +
                       '/queue/' +
-                      queue?.displayId
+                      queue?.displayId +
+                      '/reservation/manage'
                     }
                     className='flex flex-row items-center gap-2'
                   >
@@ -56,7 +57,7 @@ const generateTable = (
                     <div className='min-w-4'>
                       <FaArrowUpRightFromSquare
                         data-tooltip-id='tooltip'
-                        data-tooltip-content='Manage Queue'
+                        data-tooltip-content='Manage Reservation'
                         data-tooltip-place='right'
                         size={14}
                       />
