@@ -1,4 +1,8 @@
-import { GET_QUEUE_DETAILS_URL, GET_STORE_BY_ID_URL } from '@/endpoints';
+import {
+  GET_QUEUE_DETAILS_BY_Q_ID_URL,
+  GET_QUEUE_DETAILS_URL,
+  GET_STORE_BY_ID_URL,
+} from '@/endpoints';
 import { Queue } from '@/types/Queue';
 
 import { Store } from '@/types/Store';
@@ -23,4 +27,16 @@ export const fetchQueueDetails = async (queueId: string, signal: AbortSignal): P
   }
 
   return storeResponse.data as Store;
+};
+
+export const fetchQueueId = async (displayId: string, signal: AbortSignal): Promise<string> => {
+  const qId = displayId.substring(1);
+  const response = await axios.get(GET_QUEUE_DETAILS_BY_Q_ID_URL + `/${qId}`, { signal });
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch queue id:', response.data);
+    return '';
+  }
+
+  return response.data.id as string;
 };

@@ -4,6 +4,7 @@ import {
   GET_STORE_BY_ID_URL,
   CREATE_RESERVATION_URL,
   GET_RESERVATION_WAITING_TIME_URL,
+  GET_RESERVATION_WAIT_LIST_URL,
 } from '@/endpoints';
 import {
   EditQueueStatusResponse,
@@ -11,8 +12,10 @@ import {
   CreateReservationFormData,
   CreateReservationResponse,
   ReservationStatus,
+  Reservation,
 } from '@/types/Reservation';
 import axios, { HttpStatusCode } from 'axios';
+import { fetchQueueId } from './queue.api';
 
 export const createReservation = async (
   queue: CreateReservationFormData,
@@ -100,4 +103,21 @@ export const fetchAvgWaitingTime = async (
   }
 
   return queueResponse.data / 60; // Convert seconds to minutes
+};
+
+export const fetchWaitlist = async (qId: string, signal: AbortSignal): Promise<Reservation[]> => {
+  const queueId = await fetchQueueId(qId, signal);
+
+  if (!queueId) {
+    return [] as Reservation[];
+  }
+
+  const response = await axios.get(GET_RESERVATION_WAIT_LIST_URL + `/${queueId}`, { signal });
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch waitlist:', response.data);
+    return [] as Reservation[];
+  }
+
+  return response.data as Reservation[];
 };
