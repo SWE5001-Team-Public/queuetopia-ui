@@ -1,5 +1,6 @@
 import { queryClient } from '@/api/client';
 import { editReservation } from '@/api/reservation.api';
+import { useReservationStore } from '@/store';
 import { EditReservationStatus, Reservation } from '@/types/Reservation';
 import { useMutation } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -9,6 +10,8 @@ interface CallButtonProps {
 }
 
 const CallButton: React.FC<CallButtonProps> = ({ reservation }) => {
+  const resetStatus = useReservationStore((state) => state.reset);
+
   const callReservationMutation = useMutation({
     mutationFn: (reservation: EditReservationStatus) =>
       editReservation(reservation, new AbortController().signal),
@@ -31,6 +34,7 @@ const CallButton: React.FC<CallButtonProps> = ({ reservation }) => {
       queryClient.invalidateQueries({
         queryKey: ['reservations'],
       });
+      resetStatus();
     }
   };
 

@@ -1,5 +1,6 @@
 import { queryClient } from '@/api/client';
 import { editReservation } from '@/api/reservation.api';
+import { useReservationStore } from '@/store';
 import { EditReservationStatus, Reservation } from '@/types/Reservation';
 import { useMutation } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -9,6 +10,8 @@ interface SeatButtonProps {
 }
 
 const SeatButton: React.FC<SeatButtonProps> = ({ reservation }) => {
+  const resetStatus = useReservationStore((state) => state.reset);
+
   const seatReservationMutation = useMutation({
     mutationFn: (reservation: EditReservationStatus) =>
       editReservation(reservation, new AbortController().signal),
@@ -31,10 +34,11 @@ const SeatButton: React.FC<SeatButtonProps> = ({ reservation }) => {
       queryClient.invalidateQueries({
         queryKey: ['reservations'],
       });
+      resetStatus();
     }
   };
 
-  if (['Waiting', 'Missed', 'Cancelled'].includes(reservation.status)) {
+  if (['Waiting', 'Missed', 'Seated', 'Cancelled'].includes(reservation.status)) {
     return null;
   }
 
