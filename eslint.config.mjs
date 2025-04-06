@@ -27,6 +27,7 @@ export default tseslint.config(
       'no-console': ['error', { allow: ['warn', 'error'] }],
       'react/react-in-jsx-scope': 'off',
       'react-hooks/exhaustive-deps': 'off',
+      'linebreak-style': ['error', 'unix'],
     },
   }
 );
