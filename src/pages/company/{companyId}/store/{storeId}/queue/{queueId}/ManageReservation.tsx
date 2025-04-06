@@ -5,10 +5,18 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { fetchCompany } from '@/api/company.api';
 import { fetchStore } from '@/api/store.api';
 import { RiResetLeftFill } from 'react-icons/ri';
-import { fetchConfigStatus, fetchWaitlist } from '@/api/reservation.api';
+import { fetchAvgWaitingTimeByQId, fetchConfigStatus, fetchWaitlist } from '@/api/reservation.api';
 import { queryClient } from '@/api/client';
 import toast from 'react-hot-toast';
 import { useReservationStore } from '@/store';
+
+const formatEstWaitTime = (waitTime?: number) => {
+  return (
+    <div className='flex flex-col items-center justify-center text-sm font-semibold'>
+      <div>Est. Wait: {waitTime ? `${Math.round(waitTime)} mins` : 'Calculating...'}</div>
+    </div>
+  );
+};
 
 const ReservationCard = () => {
   const { companyId, storeId, queueId } = useParams();
@@ -32,6 +40,15 @@ const ReservationCard = () => {
     queryKey: ['configReservationStatus', 'default'],
     queryFn: ({ signal }: { signal: AbortSignal }) => fetchConfigStatus(signal),
     enabled: !!storeId,
+  });
+
+  const { data: avgWaitingTime } = useQuery({
+    queryKey: ['avgWaitTime', queueId],
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      fetchAvgWaitingTimeByQId(queueId ?? '', signal),
+    refetchInterval: 10000,
+    refetchIntervalInBackground: true,
+    enabled: !!queueId,
   });
 
   const fetchWaitlistByFilterMutation = useMutation({
@@ -79,6 +96,7 @@ const ReservationCard = () => {
         <h2 className='ml-4 text-lg font-semibold'>
           {`${company?.name ?? 'Company'} ${store?.alias ?? ''}`} | Reservations
         </h2>
+        {formatEstWaitTime(avgWaitingTime)}
         <div className='mr-4'>
           <div className='dropdown dropdown-end'>
             <select

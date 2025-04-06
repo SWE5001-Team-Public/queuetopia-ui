@@ -9,10 +9,17 @@ import { fetchStore } from '@/api/store.api';
 import CallButton from './CallButton';
 import MissButton from './MissButton';
 import SeatButton from './SeatButton';
+import dayjs from 'dayjs';
 
 const formatQueueNumber = (alias?: string, queueNo?: number): string => {
   if (!queueNo) return '';
   return alias ? `${alias}-${queueNo}` : `${queueNo}`;
+};
+
+const formatDateTime = (dateString?: string | null) => {
+  if (!dateString) return null;
+
+  return dayjs(dateString).format('DD/MM/YYYY hh:mm A');
 };
 
 const showEmptyTable = () => {
@@ -50,7 +57,7 @@ const generateTable = (headers: string[], reservations: Reservation[], alias: st
                 <td className='min-w-24'>{reservation.name}</td>
                 <td className='min-w-24'>{reservation.pax}</td>
                 <td className='min-w-36'>+65 {reservation.mobileNo}</td>
-                <td className='min-w-36'></td>
+                <td className='min-w-48'>{formatDateTime(reservation?.calledAt)}</td>
               </tr>
             );
           })}

@@ -139,6 +139,28 @@ export const fetchAvgWaitingTime = async (
   return queueResponse.data / 60; // Convert seconds to minutes
 };
 
+export const fetchAvgWaitingTimeByQId = async (
+  qId: string,
+  signal: AbortSignal
+): Promise<number> => {
+  const queueId = await fetchQueueId(qId, signal);
+
+  if (!queueId) {
+    return 0;
+  }
+
+  const queueResponse = await axios.get(GET_RESERVATION_WAITING_TIME_URL + `/${queueId}`, {
+    signal,
+  });
+
+  if (queueResponse.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch waiting time:', queueResponse.data);
+    return 0;
+  }
+
+  return queueResponse.data / 60; // Convert seconds to minutes
+};
+
 export const fetchWaitlist = async (
   qId: string,
   statuses: string[],
