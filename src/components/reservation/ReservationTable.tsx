@@ -18,7 +18,7 @@ const formatQueueNumber = (alias?: string, queueNo?: number): string => {
 const showEmptyTable = () => {
   return (
     <div className='flex h-36 items-center justify-center'>
-      <p className='font-semibold text-gray-500'>No queues created</p>
+      <p className='font-semibold text-gray-500'>No reservations found</p>
     </div>
   );
 };
@@ -66,6 +66,7 @@ interface ReservationTableProps {
 }
 
 const ReservationTable: React.FC<ReservationTableProps> = ({ storeId, queueId }) => {
+  const defaultStatuses = ['Waiting', 'Called', 'Missed'];
   const { data: store } = useQuery({
     queryKey: ['store', storeId],
     queryFn: ({ signal }: { signal: AbortSignal }) => fetchStore(storeId ?? '', signal),
@@ -73,7 +74,8 @@ const ReservationTable: React.FC<ReservationTableProps> = ({ storeId, queueId })
   });
   const { data: reservations } = useQuery({
     queryKey: ['reservations', queueId],
-    queryFn: ({ signal }: { signal: AbortSignal }) => fetchWaitlist(queueId, signal),
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      fetchWaitlist(queueId, defaultStatuses, signal),
     enabled: !!queueId,
   });
 

@@ -5,6 +5,7 @@ import {
   CREATE_RESERVATION_URL,
   GET_RESERVATION_WAITING_TIME_URL,
   GET_RESERVATION_WAIT_LIST_URL,
+  GET_CONFIG_RESERVATION_STATUS,
 } from '@/endpoints';
 import {
   EditQueueStatusResponse,
@@ -16,6 +17,18 @@ import {
 } from '@/types/Reservation';
 import axios, { HttpStatusCode } from 'axios';
 import { fetchQueueId } from './queue.api';
+import { Config } from '@/types/Config';
+
+export const fetchConfigStatus = async (signal: AbortSignal): Promise<Config[]> => {
+  const response = await axios.get(GET_CONFIG_RESERVATION_STATUS, { signal });
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch config reservation status:', response.data);
+    return [] as Config[];
+  }
+
+  return response.data as Config[];
+};
 
 export const createReservation = async (
   queue: CreateReservationFormData,
@@ -126,7 +139,11 @@ export const fetchAvgWaitingTime = async (
   return queueResponse.data / 60; // Convert seconds to minutes
 };
 
-export const fetchWaitlist = async (qId: string, signal: AbortSignal): Promise<Reservation[]> => {
+export const fetchWaitlist = async (
+  qId: string,
+  statuses: string[],
+  signal: AbortSignal
+): Promise<Reservation[]> => {
   const queueId = await fetchQueueId(qId, signal);
 
   if (!queueId) {
@@ -134,7 +151,7 @@ export const fetchWaitlist = async (qId: string, signal: AbortSignal): Promise<R
   }
 
   const response = await axios.get(
-    GET_RESERVATION_WAIT_LIST_URL + `/${queueId}?status=Waiting,Called,Cancelled,Missed`,
+    GET_RESERVATION_WAIT_LIST_URL + `/${queueId}?status=${statuses.join(',')}`,
     { signal }
   );
 
