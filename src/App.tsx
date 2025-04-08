@@ -16,6 +16,7 @@ import QueueQR from './pages/queue/{queueId}/QueueQR';
 import ReservationPage from './pages/queue/join/ReservationPage';
 import ReservationStatusPage from './pages/queue/status/{queueId}/ReservationStatusPage';
 import ManageReservation from './pages/company/{companyId}/store/{storeId}/queue/{queueId}/ManageReservation';
+import ConfirmEmail from './pages/ConfirmEmail';
 
 function App() {
   return (
@@ -52,6 +53,10 @@ function App() {
             <Route
               path='/register'
               element={<Register />}
+            />
+            <Route
+              path='/confirm'
+              element={<ConfirmEmail />}
             />
           </Route>
 
