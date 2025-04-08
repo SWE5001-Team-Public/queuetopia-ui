@@ -13,3 +13,12 @@ export type RegisterUser = {
   email: string;
   password: string;
 };
+
+export type ConfirmEmailRequest = {
+  email: string;
+};
+
+export type ConfirmEmailResponse = {
+  message: string;
+  email: string;
+};

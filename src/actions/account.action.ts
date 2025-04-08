@@ -68,7 +68,7 @@ export const login = async (email: string, password: string) => {
     setIsLoading(false);
     if (axios.isAxiosError(error)) {
       console.error('Login failed:', error.response?.data || error.message);
-      setError(error.response?.data?.message || 'Login request failed');
+      setError(error.response?.data?.detail || 'Login request failed');
     } else {
       console.error('Unexpected error:', error);
       setError('An unexpected error occurred');
