@@ -50,12 +50,16 @@ export const login = async (req: LoginRequest, signal: AbortSignal) => {
 export const logout = async (signal: AbortSignal) => {
   const session = useAccountStore.getState().session;
 
-  await axios.post(LOGOUT_URL, null, {
-    signal,
-    headers: {
-      'X-Session-Token': session,
-    },
-  });
+  try {
+    await axios.post(LOGOUT_URL, null, {
+      signal,
+      headers: {
+        'X-Session-Token': session,
+      },
+    });
+  } catch (error) {
+    console.warn('Session has already timed out:', error);
+  }
 
   const resetAccount = useAccountStore.getState().reset;
   const resetCompany = useCompanyStore.getState().reset;
