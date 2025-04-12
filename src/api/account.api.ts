@@ -1,5 +1,5 @@
 import { getProfile } from '@/actions/account.action';
-import { CONFIRM_EMAIL_URL, LOGIN_URL, LOGOUT_URL } from '@/endpoints';
+import { CONFIRM_EMAIL_URL, LOGIN_URL, LOGOUT_URL, SESSION_CHECK_URL } from '@/endpoints';
 import {
   useAccountStore,
   useCompanyStore,
@@ -70,4 +70,34 @@ export const logout = async (signal: AbortSignal) => {
   resetStore();
 
   return true;
+};
+
+export const verifySession = async (signal: AbortSignal) => {
+  const reset = async () => {
+    await logout(signal);
+    return false;
+  };
+
+  const session = useAccountStore.getState().session;
+  if (!session) {
+    return reset();
+  }
+
+  try {
+    const response = await axios.get(SESSION_CHECK_URL, {
+      signal,
+      headers: {
+        'X-Session-Token': session,
+      },
+    });
+
+    if (response.status === HttpStatusCode.Unauthorized) {
+      return reset();
+    }
+
+    return response.status === HttpStatusCode.Ok;
+  } catch (error) {
+    console.error('Session timeout:', error);
+    return reset();
+  }
 };
