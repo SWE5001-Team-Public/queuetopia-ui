@@ -1,10 +1,10 @@
 import { createContext } from 'react';
-import { User } from '@/types/Account';
+import { LoginRequest, User } from '@/types/Account';
 
 interface AuthContextType {
   user: User | null;
-  login: (email: string, password: string) => Promise<boolean | undefined>;
-  logout: () => void;
+  login: (req: LoginRequest, signal: AbortSignal) => Promise<boolean | undefined>;
+  logout: (signal: AbortSignal) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);

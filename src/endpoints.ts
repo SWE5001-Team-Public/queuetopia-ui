@@ -6,6 +6,7 @@ export const QUEUE_SERVICE_URI = import.meta.env.VITE_QUEUE_SERVICE_URL;
 export const REGISTER_URL = ACCOUNT_SERVICE_URI + '/register';
 export const CONFIRM_EMAIL_URL = ACCOUNT_SERVICE_URI + '/confirm-email';
 export const LOGIN_URL = ACCOUNT_SERVICE_URI + '/login';
+export const LOGOUT_URL = ACCOUNT_SERVICE_URI + '/logout';
 export const GET_PROFILE_URL = ACCOUNT_SERVICE_URI + '/account/profile';
 export const CREATE_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/create';
 export const GET_COMPANIES_URL = ACCOUNT_SERVICE_URI + '/company/get';

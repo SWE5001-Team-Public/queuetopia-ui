@@ -1,8 +1,8 @@
 import { config } from '@/config';
 import profileImg from '@/assets/user-icon.png';
 import toast from 'react-hot-toast';
-import { logout } from '@/actions/account.action';
 import { Link, useNavigate } from 'react-router-dom';
+import { logout } from '@/api/account.api';
 
 interface NavbarProps {
   menuIcon: React.ReactNode;
@@ -11,9 +11,9 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ menuIcon }) => {
   const navigate = useNavigate();
 
-  const onClickLogout = (e: React.MouseEvent) => {
+  const onClickLogout = async (e: React.MouseEvent) => {
     e.preventDefault();
-    logout();
+    await logout(new AbortController().signal);
     toast.success('You have been logged out');
     navigate('/login');
   };

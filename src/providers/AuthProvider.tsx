@@ -1,7 +1,7 @@
 import { ReactNode, useMemo } from 'react';
 import { useAccountStore } from '../store';
-import { login, logout } from '../actions/account.action';
 import { AuthContext } from '../context/AuthContext';
+import { login, logout } from '@/api/account.api';
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const user = useAccountStore((state) => state.user);
