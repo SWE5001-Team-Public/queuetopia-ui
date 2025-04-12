@@ -9,6 +9,7 @@ import {
 } from '@/store';
 import { ConfirmEmailRequest, ConfirmEmailResponse, LoginRequest } from '@/types/Account';
 import axios, { HttpStatusCode } from 'axios';
+import toast from 'react-hot-toast';
 
 export const confirmEmail = async (
   req: ConfirmEmailRequest,
@@ -101,7 +102,8 @@ export const verifySession = async (signal: AbortSignal) => {
 
     return response.status === HttpStatusCode.Ok;
   } catch (error) {
-    console.error('Session timeout:', error);
+    toast.error('Your session has expired');
+    console.warn('Session verification failed:', error);
     return reset();
   }
 };
