@@ -1,27 +1,36 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { login, getProfile } from '@/actions/account.action';
-import { useAccountStore } from '@/store';
-import { isEmpty } from 'lodash';
 import toast from 'react-hot-toast';
+import { useMutation } from '@tanstack/react-query';
+import { LoginRequest } from '@/types/Account';
+import { login } from '@/api/account.api';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
+  const loginMutation = useMutation({
+    mutationFn: (req: LoginRequest) => login(req, new AbortController().signal),
+    onSuccess: async () => {
+      navigate(`/profile`);
+    },
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await login(email, password);
 
-    const accountStore = useAccountStore.getState();
-    if (result && !isEmpty(accountStore.user)) {
-      await getProfile(accountStore.user.email);
-      toast.success('Login successful');
-      navigate('/profile');
-    } else {
-      toast.error(accountStore.error ?? 'An unexpected error has occured. Please try again.');
-    }
+    await toast.promise(
+      loginMutation.mutateAsync({
+        email,
+        password,
+      }),
+      {
+        loading: 'Logging you in...',
+        success: 'Login successful',
+        error: 'Login failed',
+      }
+    );
   };
 
   return (

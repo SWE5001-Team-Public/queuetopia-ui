@@ -22,3 +22,8 @@ export type ConfirmEmailResponse = {
   message: string;
   email: string;
 };
+
+export type LoginRequest = {
+  email: string;
+  password: string;
+};

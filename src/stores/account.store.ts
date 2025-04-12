@@ -9,6 +9,8 @@ interface AccountState {
   setError: (error: string | null) => void;
   user: User | null;
   setUser: (user: User | null) => void;
+  session: string | null;
+  setSession: (session: string | null) => void;
   reset: () => void;
 }
 
@@ -22,7 +24,9 @@ const useAccountStore = create<AccountState>()(
         setError: (error) => set({ error }),
         user: null,
         setUser: (user) => set({ user }),
-        reset: () => set({ user: null, isLoading: false, error: null }),
+        session: null,
+        setSession: (session) => set({ session }),
+        reset: () => set({ user: null, session: null, isLoading: false, error: null }),
       }),
       { name: 'account-storage' }
     )

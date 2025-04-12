@@ -1,12 +1,12 @@
-import { logout } from '@/actions/account.action';
+import { logout } from '@/api/account.api';
 import { useAccountStore } from '@/store';
 import { isEmpty } from 'lodash';
 import toast from 'react-hot-toast';
 
 const LogoutButton = () => {
-  const onClickLogout = (e: React.MouseEvent) => {
+  const onClickLogout = async (e: React.MouseEvent) => {
     e.preventDefault();
-    logout();
+    await logout(new AbortController().signal);
     toast.success('You have been logged out');
   };
 
