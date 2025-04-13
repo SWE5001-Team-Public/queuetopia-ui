@@ -40,6 +40,20 @@ const StoreCard = () => {
           <StoreTable />
         </div>
       </div>
+
+      {/* TODO: Implement staff management functionality */}
+      <div className='mt-4 flex w-full flex-row justify-between'>
+        <h2 className='ml-4 text-lg font-semibold'>Manage Staff</h2>
+        <div className='mr-4'>
+          <CreateStoreModal />
+        </div>
+      </div>
+
+      <div className='mt-4 w-full px-2'>
+        <div className='mx-2'>
+          <StoreTable />
+        </div>
+      </div>
     </div>
   );
 };
