@@ -48,9 +48,10 @@ const CreateQueueModal: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     await handleCreateStoreQueue(formData);
     closeModal();
-    e.currentTarget.reset();
+    form.reset();
   };
 
   return (

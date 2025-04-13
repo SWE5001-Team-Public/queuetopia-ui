@@ -56,9 +56,10 @@ const EditCompanyModal: React.FC<EditCompanyModalProps> = ({ company }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    handleUpdateCompany(formData);
+    const form = e.currentTarget;
+    await handleUpdateCompany(formData);
     closeModal();
-    e.currentTarget.reset();
+    form.reset();
   };
 
   return (
