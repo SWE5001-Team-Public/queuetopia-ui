@@ -9,7 +9,7 @@ import NotFound from './404';
 import RedirectRoute from './RedirectRoute';
 import ManageCompanies from './pages/company/ManageCompanies';
 import { Tooltip } from 'react-tooltip';
-import ManageStores from './pages/company/{companyId}/stores/ManageStores';
+import ManageStores from './pages/company/{companyId}/store/ManageStores';
 import { ToasterWithLimit } from './ToasterWithLimit';
 import ManageQueues from './pages/company/{companyId}/store/{storeId}/queue/ManageQueue';
 import QueueQR from './pages/queue/{queueId}/QueueQR';

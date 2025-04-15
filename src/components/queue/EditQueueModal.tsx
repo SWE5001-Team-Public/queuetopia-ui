@@ -62,9 +62,10 @@ const EditQueueModal: React.FC<EditQueueModalProps> = ({ queue }) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     await handleEditStoreQueue(formData);
     closeModal();
-    e.currentTarget.reset();
+    form.reset();
   };
 
   return (

@@ -1,5 +1,13 @@
 import { getProfile } from '@/actions/account.action';
-import { CONFIRM_EMAIL_URL, LOGIN_URL, LOGOUT_URL, SESSION_CHECK_URL } from '@/endpoints';
+import {
+  CONFIRM_EMAIL_URL,
+  EDIT_STAFF_STATUS_URL,
+  GET_STAFF_ACCOUNTS_URL,
+  LOGIN_URL,
+  LOGOUT_URL,
+  REGISTER_STAFF_URL,
+  SESSION_CHECK_URL,
+} from '@/endpoints';
 import {
   useAccountStore,
   useCompanyStore,
@@ -7,7 +15,14 @@ import {
   useQueueStore,
   useStoreStore,
 } from '@/store';
-import { ConfirmEmailRequest, ConfirmEmailResponse, LoginRequest } from '@/types/Account';
+import {
+  ConfirmEmailRequest,
+  ConfirmEmailResponse,
+  CreateStaffRequest,
+  EditStaffActiveStatus,
+  LoginRequest,
+  Staff,
+} from '@/types/Account';
 import axios, { HttpStatusCode } from 'axios';
 import toast from 'react-hot-toast';
 
@@ -26,14 +41,7 @@ export const confirmEmail = async (
 };
 
 export const login = async (req: LoginRequest, signal: AbortSignal) => {
-  const response = await axios.post(
-    LOGIN_URL,
-    {
-      email: req.email,
-      password: req.password,
-    },
-    { signal }
-  );
+  const response = await axios.post(LOGIN_URL, req, { signal });
 
   if (response.status !== HttpStatusCode.Ok) {
     console.error('Login failed:', response.data);
@@ -106,4 +114,63 @@ export const verifySession = async (signal: AbortSignal) => {
     console.warn('Session verification failed:', error);
     return reset();
   }
+};
+
+export const createStaff = async (
+  req: CreateStaffRequest,
+  signal: AbortSignal
+): Promise<boolean> => {
+  const response = await axios.post(
+    REGISTER_STAFF_URL,
+    {
+      first_name: req.firstName,
+      last_name: req.lastName,
+      email: req.email,
+      c_id: req.cId,
+    },
+    { signal }
+  );
+
+  if (response.status !== HttpStatusCode.Created) {
+    console.error('Failed to create staff account:', response.data);
+    return false;
+  }
+
+  return true;
+};
+
+export const fetchStaffAccounts = async (displayId: string, signal?: AbortSignal) => {
+  try {
+    const cId = displayId.substring(1);
+    const response = await axios.get(GET_STAFF_ACCOUNTS_URL + `/${cId}`, { signal });
+
+    if (response.status !== HttpStatusCode.Ok) {
+      console.error('Failed to retrieve staff accounts:', response.data);
+      return [] as Staff[];
+    }
+
+    return response.data as Staff[];
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error('Fail to retrieve staff accounts:', error.response?.data || error.message);
+    } else {
+      console.error('Unexpected error:', error);
+    }
+  }
+
+  return [] as Staff[];
+};
+
+export const toggleStaffActiveStatus = async (
+  staff: EditStaffActiveStatus,
+  signal?: AbortSignal
+) => {
+  const response = await axios.post(EDIT_STAFF_STATUS_URL, staff, { signal });
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to edit staff active status:', response.data);
+    return false;
+  }
+
+  return true;
 };

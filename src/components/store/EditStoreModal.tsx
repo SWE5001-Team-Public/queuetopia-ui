@@ -54,9 +54,10 @@ const EditStoreModal: React.FC<EditStoreModalProps> = ({ store, companyId }) => 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     handleEditStore(formData);
     closeModal();
-    e.currentTarget.reset();
+    form.reset();
   };
 
   return (

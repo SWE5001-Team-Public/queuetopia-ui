@@ -4,11 +4,14 @@ export const QUEUE_SERVICE_URI = import.meta.env.VITE_QUEUE_SERVICE_URL;
 
 // Account Service Endpoints
 export const REGISTER_URL = ACCOUNT_SERVICE_URI + '/register';
+export const REGISTER_STAFF_URL = ACCOUNT_SERVICE_URI + '/register/staff';
 export const CONFIRM_EMAIL_URL = ACCOUNT_SERVICE_URI + '/confirm-email';
 export const LOGIN_URL = ACCOUNT_SERVICE_URI + '/login';
 export const LOGOUT_URL = ACCOUNT_SERVICE_URI + '/logout';
 export const SESSION_CHECK_URL = ACCOUNT_SERVICE_URI + '/session-check';
 export const GET_PROFILE_URL = ACCOUNT_SERVICE_URI + '/account/profile';
+export const GET_STAFF_ACCOUNTS_URL = ACCOUNT_SERVICE_URI + '/account/get';
+export const EDIT_STAFF_STATUS_URL = ACCOUNT_SERVICE_URI + '/account/edit/status';
 export const CREATE_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/create';
 export const GET_COMPANIES_URL = ACCOUNT_SERVICE_URI + '/company/get';
 export const GET_COMPANY_URL = ACCOUNT_SERVICE_URI + '/company/get/details';

@@ -1,4 +1,4 @@
-import { useConfigStore, useStoreStore } from '@/store';
+import { useConfigStore, useQueueStore, useStoreStore } from '@/store';
 import { createQueue } from '@/actions/queue.action';
 import React, { useRef } from 'react';
 import { FaPlus } from 'react-icons/fa6';
@@ -8,6 +8,7 @@ import { CreateStoreQueue } from '@/types/Queue';
 const CreateQueueModal: React.FC = () => {
   const queueTypes = useConfigStore((state) => state.queueTypes);
   const store = useStoreStore((state) => state.store);
+  const queues = useQueueStore((state) => state.queues);
 
   const modalRef = useRef<HTMLDialogElement | null>(null);
 
@@ -48,9 +49,10 @@ const CreateQueueModal: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     await handleCreateStoreQueue(formData);
     closeModal();
-    e.currentTarget.reset();
+    form.reset();
   };
 
   return (
@@ -58,6 +60,7 @@ const CreateQueueModal: React.FC = () => {
       <button
         className='btn btn-neutral'
         onClick={openModal}
+        disabled={queues?.length >= 2}
       >
         <FaPlus size={16} />
         Add Queue

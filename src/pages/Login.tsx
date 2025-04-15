@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { useMutation } from '@tanstack/react-query';
 import { LoginRequest } from '@/types/Account';
 import { login } from '@/api/account.api';
+import { AxiosError } from 'axios';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -28,7 +29,8 @@ const Login = () => {
       {
         loading: 'Logging you in...',
         success: 'Login successful',
-        error: 'Login failed',
+        error: (err: AxiosError<{ detail: string }>) =>
+          err?.response?.data?.detail ?? 'Login failed',
       }
     );
   };

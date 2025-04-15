@@ -49,9 +49,10 @@ const CreateStoreModal: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    handleCreateStore(formData);
+    const form = e.currentTarget;
+    await handleCreateStore(formData);
     closeModal();
-    e.currentTarget.reset();
+    form.reset();
   };
 
   return (
