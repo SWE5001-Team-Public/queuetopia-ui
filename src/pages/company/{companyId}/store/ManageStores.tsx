@@ -5,6 +5,7 @@ import { useCompanyStore } from '@/store';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import StoreTable from '@/components/store/StoreTable';
+import CreateStaffModal from '@/components/staff/CreateStaffModal';
 
 const StoreCard = () => {
   const { companyId } = useParams();
@@ -43,9 +44,9 @@ const StoreCard = () => {
 
       {/* TODO: Implement staff management functionality */}
       <div className='mt-4 flex w-full flex-row justify-between'>
-        <h2 className='ml-4 text-lg font-semibold'>Manage Staff</h2>
+        <h2 className='ml-4 text-lg font-semibold'>Staff Accounts</h2>
         <div className='mr-4'>
-          <CreateStoreModal />
+          <CreateStaffModal displayId={companyId ?? ''} />
         </div>
       </div>
 

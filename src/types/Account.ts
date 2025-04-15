@@ -27,3 +27,10 @@ export type LoginRequest = {
   email: string;
   password: string;
 };
+
+export type CreateStaffRequest = {
+  firstName: string;
+  lastName: string;
+  email: string;
+  cId: number;
+};
