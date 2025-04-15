@@ -34,3 +34,18 @@ export type CreateStaffRequest = {
   email: string;
   cId: number;
 };
+
+export type Staff = User & {
+  role: string;
+  emailConfirmed: boolean;
+  deactivated: boolean;
+  companyId: number;
+  createdAt: string;
+  updatedAt: string;
+  confirmedAt: string;
+};
+
+export type EditStaffActiveStatus = {
+  email: string;
+  deactivated: boolean;
+};

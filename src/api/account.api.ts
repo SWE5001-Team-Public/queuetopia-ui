@@ -1,6 +1,8 @@
 import { getProfile } from '@/actions/account.action';
 import {
   CONFIRM_EMAIL_URL,
+  EDIT_STAFF_STATUS_URL,
+  GET_STAFF_ACCOUNTS_URL,
   LOGIN_URL,
   LOGOUT_URL,
   REGISTER_STAFF_URL,
@@ -17,7 +19,9 @@ import {
   ConfirmEmailRequest,
   ConfirmEmailResponse,
   CreateStaffRequest,
+  EditStaffActiveStatus,
   LoginRequest,
+  Staff,
 } from '@/types/Account';
 import axios, { HttpStatusCode } from 'axios';
 import toast from 'react-hot-toast';
@@ -129,6 +133,42 @@ export const createStaff = async (
 
   if (response.status !== HttpStatusCode.Created) {
     console.error('Failed to create staff account:', response.data);
+    return false;
+  }
+
+  return true;
+};
+
+export const fetchStaffAccounts = async (displayId: string, signal?: AbortSignal) => {
+  try {
+    const cId = displayId.substring(1);
+    const response = await axios.get(GET_STAFF_ACCOUNTS_URL + `/${cId}`, { signal });
+
+    if (response.status !== HttpStatusCode.Ok) {
+      console.error('Failed to retrieve staff accounts:', response.data);
+      return [] as Staff[];
+    }
+
+    return response.data as Staff[];
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error('Fail to retrieve staff accounts:', error.response?.data || error.message);
+    } else {
+      console.error('Unexpected error:', error);
+    }
+  }
+
+  return [] as Staff[];
+};
+
+export const toggleStaffActiveStatus = async (
+  staff: EditStaffActiveStatus,
+  signal?: AbortSignal
+) => {
+  const response = await axios.post(EDIT_STAFF_STATUS_URL, staff, { signal });
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to edit staff active status:', response.data);
     return false;
   }
 

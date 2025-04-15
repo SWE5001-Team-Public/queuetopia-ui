@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import StoreTable from '@/components/store/StoreTable';
 import CreateStaffModal from '@/components/staff/CreateStaffModal';
+import StaffTable from '@/components/staff/StaffTable';
 
 const StoreCard = () => {
   const { companyId } = useParams();
@@ -52,7 +53,7 @@ const StoreCard = () => {
 
       <div className='mt-4 w-full px-2'>
         <div className='mx-2'>
-          <StoreTable />
+          <StaffTable displayId={companyId ?? ''} />
         </div>
       </div>
     </div>
