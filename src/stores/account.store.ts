@@ -1,14 +1,14 @@
 import { create } from 'zustand';
 import { devtools, persist } from 'zustand/middleware';
-import { User } from '@/types/Account';
+import { Staff } from '@/types/Account';
 
 interface AccountState {
   isLoading: boolean;
   setIsLoading: (isLoading: boolean) => void;
   error: string | null;
   setError: (error: string | null) => void;
-  user: User | null;
-  setUser: (user: User | null) => void;
+  user: Staff | null;
+  setUser: (user: Staff | null) => void;
   session: string | null;
   setSession: (session: string | null) => void;
   reset: () => void;

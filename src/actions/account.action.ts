@@ -52,8 +52,15 @@ export const getProfile = async (email: string) => {
       setUser({
         id: response.data.id,
         email: response.data.email,
-        firstName: response.data.first_name,
-        lastName: response.data.last_name,
+        firstName: response.data.firstName,
+        lastName: response.data.lastName,
+        role: response.data.role,
+        emailConfirmed: response.data.emailConfirmed,
+        deactivated: response.data.deactivated,
+        companyId: response.data.companyId,
+        createdAt: response.data.createdAt,
+        updatedAt: response.data.updatedAt,
+        confirmedAt: response.data.confirmedAt,
       });
       setIsLoading(false);
       return true;

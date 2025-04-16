@@ -1,5 +1,6 @@
 import { getProfile } from '@/actions/account.action';
 import {
+  CHANGE_PASSWORD_URL,
   CONFIRM_EMAIL_URL,
   EDIT_STAFF_STATUS_URL,
   GET_STAFF_ACCOUNTS_URL,
@@ -16,6 +17,7 @@ import {
   useStoreStore,
 } from '@/store';
 import {
+  ChangePasswordRequest,
   ConfirmEmailRequest,
   ConfirmEmailResponse,
   CreateStaffRequest,
@@ -169,6 +171,24 @@ export const toggleStaffActiveStatus = async (
 
   if (response.status !== HttpStatusCode.Ok) {
     console.error('Failed to edit staff active status:', response.data);
+    return false;
+  }
+
+  return true;
+};
+
+export const changePassword = async (
+  req: ChangePasswordRequest,
+  signal: AbortSignal
+): Promise<boolean> => {
+  const response = await axios.post(
+    CHANGE_PASSWORD_URL,
+    { email: req.email, old_password: req.oldPassword, new_password: req.newPassword },
+    { signal }
+  );
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Invalid request:', response.data);
     return false;
   }
 
