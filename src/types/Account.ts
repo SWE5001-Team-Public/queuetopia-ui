@@ -49,3 +49,9 @@ export type EditStaffActiveStatus = {
   email: string;
   deactivated: boolean;
 };
+
+export type ChangePasswordRequest = {
+  email: string;
+  oldPassword: string;
+  newPassword: string;
+};
