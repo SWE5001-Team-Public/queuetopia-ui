@@ -13,11 +13,7 @@ const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
 const QueueQR = () => {
   const { queueId } = useParams();
 
-  const {
-    data: store,
-    error,
-    isLoading,
-  } = useQuery({
+  const { data, error, isLoading } = useQuery({
     queryKey: ['queue', queueId],
     queryFn: ({ signal }: { signal: AbortSignal }) => fetchQueueDetails(queueId ?? '', signal),
   });
@@ -42,7 +38,9 @@ const QueueQR = () => {
     <>
       {queueId && (
         <CenteredContainer>
-          <h1 className='text-2xl font-semibold uppercase lg:text-4xl'>{store?.name ?? 'Store'}</h1>
+          <h1 className='text-2xl font-semibold uppercase lg:text-4xl'>
+            {data?.store?.name ?? 'Store'}
+          </h1>
           <QRCode
             size={256}
             className='h-auto w-1/2 max-w-1/2 lg:w-1/4 lg:max-w-1/4'

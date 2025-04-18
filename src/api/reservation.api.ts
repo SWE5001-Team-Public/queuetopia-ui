@@ -184,3 +184,20 @@ export const fetchWaitlist = async (
 
   return response.data as Reservation[];
 };
+
+export const fetchWaitlistCount = async (queueId: string, signal: AbortSignal): Promise<number> => {
+  if (!queueId) {
+    return 0;
+  }
+
+  const response = await axios.get(GET_RESERVATION_WAIT_LIST_URL + `/${queueId}?status=Waiting`, {
+    signal,
+  });
+
+  if (response.status !== HttpStatusCode.Ok) {
+    console.error('Failed to fetch waitlist:', response.data);
+    return 0;
+  }
+
+  return response.data.length;
+};

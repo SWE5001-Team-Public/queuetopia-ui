@@ -1,7 +1,9 @@
 import { fetchQueueDetails } from '@/api/queue.api';
-import { createReservation } from '@/api/reservation.api';
+import { createReservation, fetchWaitlistCount } from '@/api/reservation.api';
+import { Queue } from '@/types/Queue';
 import { CreateReservationFormData } from '@/types/Reservation';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { isEmpty } from 'lodash';
 import React from 'react';
 import toast from 'react-hot-toast';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -11,6 +13,20 @@ const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
     {children}
   </div>
 );
+
+const disableReservation = (queue: Queue | undefined, paxInQueue: number) => {
+  if (!queue || isEmpty(queue) || queue?.status !== 'Open') {
+    return true;
+  }
+
+  if (queue?.capacity > 0) {
+    if (paxInQueue >= queue?.capacity) {
+      return true;
+    }
+  }
+
+  return false;
+};
 
 const ReservationPage = () => {
   const defaultFormData: CreateReservationFormData = {
@@ -46,11 +62,17 @@ const ReservationPage = () => {
     },
   });
 
+  const { data: reservationsCount } = useQuery({
+    queryKey: ['reservations', queueId],
+    queryFn: ({ signal }: { signal: AbortSignal }) => fetchWaitlistCount(queueId ?? '', signal),
+    enabled: !!queueId,
+  });
+
   const handleJoinQueue = async (reservation: CreateReservationFormData) => {
     await toast.promise(
       createReservationMutation.mutateAsync({
         ...reservation,
-        storeId: store?.id ?? '',
+        storeId: data?.store?.id ?? '',
         queueId: queueId ?? '',
       }),
       {
@@ -66,13 +88,11 @@ const ReservationPage = () => {
     await handleJoinQueue(formData);
   };
 
-  const {
-    data: store,
-    error,
-    isLoading,
-  } = useQuery({
+  const { data, error, isLoading } = useQuery({
     queryKey: ['queue', queueId],
     queryFn: ({ signal }: { signal: AbortSignal }) => fetchQueueDetails(queueId ?? '', signal),
+    enabled: !!queueId,
+    refetchInterval: 1000,
   });
 
   if (isLoading) {
@@ -91,14 +111,37 @@ const ReservationPage = () => {
     );
   }
 
+  const isReservationDisabled = disableReservation(data?.queue, reservationsCount ?? 0);
+
   return (
     <>
       {queueId && (
         <CenteredContainer>
           <div className='flex max-w-[90%] min-w-[90%] items-center justify-center'>
             <div className='w-full rounded-lg p-6'>
+              {isReservationDisabled && (
+                <div
+                  role='alert'
+                  className='alert alert-error mb-10'
+                >
+                  <svg
+                    xmlns='http://www.w3.org/2000/svg'
+                    className='h-6 w-6 shrink-0 stroke-current'
+                    fill='none'
+                    viewBox='0 0 24 24'
+                  >
+                    <path
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth='2'
+                      d='M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z'
+                    />
+                  </svg>
+                  <span>Queue is currently closed</span>
+                </div>
+              )}
               <h2 className='text-center font-bold capitalize'>
-                Join Queue: {store?.name ?? 'Store'}
+                Join Queue: {data?.store?.name ?? 'Store'}
               </h2>
               <form
                 className='mt-4'
@@ -158,6 +201,7 @@ const ReservationPage = () => {
                 <button
                   type='submit'
                   className='btn btn-primary mt-4 w-full'
+                  disabled={isReservationDisabled}
                 >
                   Reserve
                 </button>
