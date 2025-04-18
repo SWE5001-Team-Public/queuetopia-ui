@@ -71,7 +71,6 @@ const generateTable = (
                   />
                 </td>
                 <td className='min-w-24'>{queue.capacity}</td>
-                <td className='min-w-24'>{queue.waitingTime} mins</td>
                 <td className='min-w-24'>{queue?.description}</td>
                 <td className='min-w-24'>
                   <ToggleStatus
@@ -120,7 +119,6 @@ const QueueTable: React.FC = () => {
     'Queue Type',
     'Status',
     'Capacity',
-    'Waiting Time',
     'Description',
     'Deactivated',
     'Actions',

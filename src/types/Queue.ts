@@ -5,7 +5,6 @@ export type Queue = {
   description?: string;
   status: string;
   capacity: number;
-  waitingTime: number;
   deactivated: boolean;
   displayId: string;
   storeId: string;
@@ -22,7 +21,6 @@ export type EditStoreQueueDetails = {
   queueType: string;
   description?: string;
   capacity: number;
-  waitingTime: number;
   storeId: string;
 };
 

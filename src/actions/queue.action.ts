@@ -103,7 +103,6 @@ export const editQueueDetails = async (queue: EditStoreQueueDetails) => {
       queue_type: queue.queueType,
       description: queue.description,
       capacity: queue.capacity,
-      waiting_time: queue.waitingTime,
     });
 
     setIsLoading(false);
