@@ -1,5 +1,6 @@
 import { fetchAvgWaitingTime, fetchReservationStatus } from '@/api/reservation.api';
 import CancelReservationButton from '@/components/reservation/CancelReservationButton';
+import { useAnimatedEllipsis } from '@/hooks/useAnimatedEllipsis';
 import { useQuery } from '@tanstack/react-query';
 import dayjs from 'dayjs';
 import { useParams } from 'react-router-dom';
@@ -12,6 +13,7 @@ const CenteredContainer = ({ children }: { children: React.ReactNode }) => (
 
 const ReservationStatusPage = () => {
   const { queueId } = useParams();
+  const ellipsis = useAnimatedEllipsis();
 
   const {
     data: reservation,
@@ -59,14 +61,6 @@ const ReservationStatusPage = () => {
     return alias ? `${alias}-${queueNo}` : `${queueNo}`;
   };
 
-  const formatEstWaitTime = (waitTime?: number) => {
-    return (
-      <div className='flex flex-col items-center pt-4 text-sm font-semibold'>
-        <div>Estimated wait: {waitTime ? `${Math.round(waitTime)} mins` : 'Calculating...'}</div>
-      </div>
-    );
-  };
-
   const formatDateTime = (dateString?: string | null) => {
     if (!dateString) return null;
 
@@ -105,7 +99,12 @@ const ReservationStatusPage = () => {
               {formatQueueNumber(reservation?.alias, reservation?.queueNo)}
             </div>
           </div>
-          {formatEstWaitTime(avgWaitingTime)}
+          <div className='flex flex-col items-center justify-center text-sm font-semibold'>
+            <div>
+              Est. Wait:{' '}
+              {avgWaitingTime ? `${Math.round(avgWaitingTime)} mins` : `Calculating${ellipsis}`}
+            </div>
+          </div>
           <div>Pax: {reservation?.pax}</div>
           {formatDateTime(reservation?.createdAt)}
           <CancelReservationButton queue={reservation} />

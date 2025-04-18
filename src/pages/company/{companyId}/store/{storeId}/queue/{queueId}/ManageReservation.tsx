@@ -9,20 +9,14 @@ import { fetchAvgWaitingTimeByQId, fetchConfigStatus, fetchWaitlist } from '@/ap
 import { queryClient } from '@/api/client';
 import toast from 'react-hot-toast';
 import { useReservationStore } from '@/store';
-
-const formatEstWaitTime = (waitTime?: number) => {
-  return (
-    <div className='flex flex-col items-center justify-center text-sm font-semibold'>
-      <div>Est. Wait: {waitTime ? `${Math.round(waitTime)} mins` : 'Calculating...'}</div>
-    </div>
-  );
-};
+import { useAnimatedEllipsis } from '@/hooks/useAnimatedEllipsis';
 
 const ReservationCard = () => {
   const { companyId, storeId, queueId } = useParams();
   const status = useReservationStore((state) => state.status);
   const setStatus = useReservationStore((state) => state.setStatus);
   const resetStatus = useReservationStore((state) => state.reset);
+  const ellipsis = useAnimatedEllipsis();
 
   const { data: company } = useQuery({
     queryKey: ['company', companyId],
@@ -96,7 +90,12 @@ const ReservationCard = () => {
         <h2 className='ml-4 text-lg font-semibold'>
           {`${company?.name ?? 'Company'} ${store?.alias ?? ''}`} | Reservations
         </h2>
-        {formatEstWaitTime(avgWaitingTime)}
+        <div className='flex flex-col items-center justify-center text-sm font-semibold'>
+          <div>
+            Est. Wait:{' '}
+            {avgWaitingTime ? `${Math.round(avgWaitingTime)} mins` : `Calculating${ellipsis}`}
+          </div>
+        </div>
         <div className='mr-4'>
           <div className='dropdown dropdown-end'>
             <select

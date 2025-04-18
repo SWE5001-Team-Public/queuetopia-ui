@@ -8,12 +8,15 @@ import { Queue } from '@/types/Queue';
 import { Store } from '@/types/Store';
 import axios, { HttpStatusCode } from 'axios';
 
-export const fetchQueueDetails = async (queueId: string, signal: AbortSignal): Promise<Store> => {
+export const fetchQueueDetails = async (
+  queueId: string,
+  signal: AbortSignal
+): Promise<{ store: Store; queue: Queue }> => {
   const queueResponse = await axios.get(GET_QUEUE_DETAILS_URL + `/${queueId}`, { signal });
 
   if (queueResponse.status !== HttpStatusCode.Ok) {
     console.error('Failed to fetch queue details:', queueResponse.data);
-    return {} as Store;
+    return { store: {} as Store, queue: {} as Queue };
   }
 
   const queue = queueResponse.data as Queue;
@@ -23,10 +26,10 @@ export const fetchQueueDetails = async (queueId: string, signal: AbortSignal): P
 
   if (storeResponse.status !== HttpStatusCode.Ok) {
     console.error('Failed to fetch store details:', storeResponse.data);
-    return {} as Store;
+    return { store: {} as Store, queue };
   }
 
-  return storeResponse.data as Store;
+  return { store: storeResponse.data as Store, queue };
 };
 
 export const fetchQueueId = async (displayId: string, signal: AbortSignal): Promise<string> => {
