@@ -64,16 +64,15 @@ const generateTable = (
                     </div>
                   </Link>
                 </td>
-                <td className='min-w-16'>
+                <td className='min-w-16 justify-items-start'>
                   <ToggleStatus
                     type='status'
                     queue={queue}
                   />
                 </td>
                 <td className='min-w-24'>{queue.capacity}</td>
-                <td className='min-w-24'>{queue.waitingTime} mins</td>
                 <td className='min-w-24'>{queue?.description}</td>
-                <td className='min-w-24'>
+                <td className='min-w-24 justify-items-start'>
                   <ToggleStatus
                     type='deactivated'
                     queue={queue}
@@ -120,7 +119,6 @@ const QueueTable: React.FC = () => {
     'Queue Type',
     'Status',
     'Capacity',
-    'Waiting Time',
     'Description',
     'Deactivated',
     'Actions',

@@ -19,7 +19,6 @@ const EditQueueModal: React.FC<EditQueueModalProps> = ({ queue }) => {
     queueType: queue.queueType,
     description: queue.description ?? '',
     capacity: queue.capacity,
-    waitingTime: queue.waitingTime,
     storeId: queue.storeId,
   };
   const [formData, setFormData] = React.useState<EditStoreQueueDetails>(defaultFormData);
@@ -34,7 +33,6 @@ const EditQueueModal: React.FC<EditQueueModalProps> = ({ queue }) => {
       queueType: queue.queueType,
       description: queue.description ?? '',
       capacity: queue.capacity,
-      waitingTime: queue.waitingTime,
       storeId: queue.storeId,
     });
   };
@@ -126,21 +124,6 @@ const EditQueueModal: React.FC<EditQueueModalProps> = ({ queue }) => {
                   />
                   <div className='validator-hint hidden'>
                     Enter valid capacity (e.g. 10, 50, 100)
-                  </div>
-                </fieldset>
-
-                <fieldset className='fieldset'>
-                  <legend className='fieldset-legend required'>Waiting Time (mins)</legend>
-                  <input
-                    type='text'
-                    className='input validator w-full'
-                    value={formData.waitingTime}
-                    onChange={(e) => onInputChange(e, 'waitingTime')}
-                    pattern='^[0-9]+$'
-                    required
-                  />
-                  <div className='validator-hint hidden'>
-                    Enter valid waiting time in minutes (e.g. 10, 50, 100)
                   </div>
                 </fieldset>
 
