@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Navbar } from './Navbar';
+import { useAccountStore } from '@/store';
 
 const Hamburger = () => {
   return (
@@ -30,6 +31,8 @@ interface DrawerProps {
 }
 
 export const Drawer: React.FC<DrawerProps> = ({ content }) => {
+  const user = useAccountStore.getState().user;
+
   return (
     <div className='drawer'>
       <input
@@ -48,12 +51,16 @@ export const Drawer: React.FC<DrawerProps> = ({ content }) => {
           className='drawer-overlay'
         ></label>
         <ul className='menu bg-base-200 text-base-content min-h-full w-80 p-4'>
-          <li>
-            <Link to='/company/manage'>Manage Companies</Link>
-          </li>
-          <li>
-            <Link to='/queue'>Manage Queue</Link>
-          </li>
+          {['ADMINISTRATOR', 'BUSINESS_OWNER'].includes(user?.role ?? '') && (
+            <li>
+              <Link to='/company/manage'>Manage Companies</Link>
+            </li>
+          )}
+          {user?.role === 'EMPLOYEE' && (
+            <li>
+              <Link to={`/company/C${user?.companyId}/store/manage`}>Manage Queue</Link>
+            </li>
+          )}
         </ul>
       </div>
     </div>

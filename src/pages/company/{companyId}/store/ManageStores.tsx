@@ -1,7 +1,7 @@
 import { getCompany } from '@/actions/company.action';
 import CreateStoreModal from '@/components/store/CreateStoreModal';
 import { Drawer } from '@/components/Drawer';
-import { useCompanyStore } from '@/store';
+import { useAccountStore, useCompanyStore } from '@/store';
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import StoreTable from '@/components/store/StoreTable';
@@ -11,6 +11,7 @@ import StaffTable from '@/components/staff/StaffTable';
 const StoreCard = () => {
   const { companyId } = useParams();
   const company = useCompanyStore((state) => state.company);
+  const user = useAccountStore((state) => state.user);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -43,19 +44,22 @@ const StoreCard = () => {
         </div>
       </div>
 
-      {/* TODO: Implement staff management functionality */}
-      <div className='mt-4 flex w-full flex-row justify-between'>
-        <h2 className='ml-4 text-lg font-semibold'>Staff Accounts</h2>
-        <div className='mr-4'>
-          <CreateStaffModal displayId={companyId ?? ''} />
-        </div>
-      </div>
+      {['ADMINISTRATOR', 'BUSINESS_OWNER'].includes(user?.role ?? '') && (
+        <>
+          <div className='mt-4 flex w-full flex-row justify-between'>
+            <h2 className='ml-4 text-lg font-semibold'>Staff Accounts</h2>
+            <div className='mr-4'>
+              <CreateStaffModal displayId={companyId ?? ''} />
+            </div>
+          </div>
 
-      <div className='mt-4 w-full px-2'>
-        <div className='mx-2'>
-          <StaffTable displayId={companyId ?? ''} />
-        </div>
-      </div>
+          <div className='mt-4 w-full px-2'>
+            <div className='mx-2'>
+              <StaffTable displayId={companyId ?? ''} />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
