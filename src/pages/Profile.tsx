@@ -20,7 +20,9 @@ const ProfileCard = () => {
               <div className='col-span-4'>Email: </div>
               <div className='col-span-8'>{user?.email}</div>
               <div className='col-span-4'>Role: </div>
-              <div className='col-span-8'>{user?.role}</div>
+              <div className='col-span-8'>
+                <div className='badge badge-neutral'>{user?.role.replace('_', ' ')}</div>
+              </div>
             </div>
           </div>
           <ChangePasswordModal user={user ?? ({} as Staff)} />
