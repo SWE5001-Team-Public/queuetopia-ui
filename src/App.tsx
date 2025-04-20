@@ -17,6 +17,7 @@ import ReservationPage from './pages/queue/join/ReservationPage';
 import ReservationStatusPage from './pages/queue/status/{queueId}/ReservationStatusPage';
 import ManageReservation from './pages/company/{companyId}/store/{storeId}/queue/{queueId}/ManageReservation';
 import ConfirmEmail from './pages/ConfirmEmail';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 function App() {
   return (
@@ -101,6 +102,8 @@ function App() {
       <ToasterWithLimit limit={3} />
 
       <Tooltip id='tooltip' />
+
+      <SpeedInsights />
     </>
   );
 }
