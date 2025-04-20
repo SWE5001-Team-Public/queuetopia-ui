@@ -1,4 +1,4 @@
-name: Development CI Pipeline
+name: Pull Request Pipeline
 
 on:
   pull_request:

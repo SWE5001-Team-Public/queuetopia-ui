@@ -1,4 +1,4 @@
-name: Production Deployment Pipeline
+name: Deployment Pipeline
 
 on:
   push:
@@ -7,13 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       deploy_to_production:
-        description: 'Deploy to production environment'
+        description: 'Deploy to production'
         type: boolean
         required: true
         default: false
 
 jobs:
-  deploy-uat:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -33,6 +33,22 @@ jobs:
       - name: Build Vite
         run: npm run build
 
+  deploy-integration:
+    needs: build
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_production == 'false')
+    runs-on: ubuntu-latest
+    environment:
+      name: Integration
+      url: ${{ steps.deploy.outputs.url }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
@@ -43,14 +59,17 @@ jobs:
         run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy Project Artifacts to Vercel
-        run: vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }}
+        id: deploy
+        run: |
+          URL=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$URL" >> $GITHUB_OUTPUT
 
   deploy-production:
-    needs: deploy-uat
+    needs: build
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_production == 'true'
     runs-on: ubuntu-latest
     environment:
-      name: production
+      name: Production
       url: ${{ steps.deploy.outputs.url }}
     steps:
       - name: Checkout Repository
@@ -69,4 +88,6 @@ jobs:
 
       - name: Deploy to Production
         id: deploy
-        run: vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: |
+          URL=$(vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=https://queuetopia-ui.vercel.app/" >> $GITHUB_OUTPUT
