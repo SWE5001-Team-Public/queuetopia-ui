@@ -31,7 +31,7 @@ const QueueCard = () => {
     <div className='flex flex-col items-center justify-center'>
       <div className='mt-4 flex w-full flex-row justify-between'>
         <h2 className='ml-4 text-lg font-semibold'>
-          {`${company?.name ?? 'Company'} ${store?.alias ?? ''}`}
+          {`${company?.name ?? 'Company'} • ${store?.name ?? ''}`}
         </h2>
         <div className='mr-4'>
           <CreateQueueModal />
