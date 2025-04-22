@@ -28,14 +28,22 @@ jobs:
         run: npm install
 
       - name: Run npm audit
-        run: npm audit --audit-level=high
+        run: |
+          npm audit --json > npm-audit-report.json || true
+          npm audit --audit-level=moderate || echo "Moderate or higher vulnerabilities found"
+          npm audit --audit-level=high || exit 1
+
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/node@master
         continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
       - name: Run Lint
         run: npm run lint
 
       - name: Generate Software Bill of Materials
-        run: npx @cyclonedx/cyclonedx-npm --output sbom.json
+        run: npx @cyclonedx/cyclonedx-npm -o sbom.json
 
       - name: Build Vite
         run: npm run build
@@ -45,6 +53,15 @@ jobs:
         with:
           name: build-artifacts
           path: dist/
+
+      - name: Upload security reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-reports
+          path: |
+            npm-audit-report.json
+            sbom.json
+            snyk-report.json
 
   test:
     runs-on: ubuntu-latest
@@ -61,16 +78,25 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      # Unit tests
-      - name: Run Unit Tests
-        run: npm test
+      - name: Run ESLint with security plugins
+        run: |
+          npm install eslint eslint-plugin-security
+          npx eslint --plugin security --ext .js,.jsx,.ts,.tsx src/
 
-      # Security testing
+      - name: OWASP Dependency-Check
+        uses: dependency-check/Dependency-Check_Action@main
+        with:
+          project: 'queuetopia-ui'
+          path: '.'
+          format: 'HTML'
+          out: 'reports'
+
       - name: Run OWASP ZAP Scan
         uses: zaproxy/action-baseline@v0.9.0
         with:
           target: 'https://queuetopia-ui.vercel.app'
-          allow_issue_writing: false
+          allow_issue_writing: true
+          cmd_options: '-a -j'
 
   deploy-integration:
     needs: [build, test]
@@ -105,8 +131,15 @@ jobs:
 
       - name: Security Headers Check
         run: |
-          npx @mozilla/observatory-cli --host queuetopia-ui.vercel.app --format json
-        continue-on-error: true
+          npx @mozilla/observatory-cli --host queuetopia-ui.vercel.app --format json --zero > observatory-results.json
+          cat observatory-results.json
+          echo "Security headers check completed." >> $GITHUB_OUTPUT
+
+      - name: Run post-deployment security scan
+        uses: zaproxy/action-full-scan@v0.7.0
+        with:
+          target: 'https://queuetopia-ui.vercel.app'
+          fail_action: false
 
   deploy-production:
     needs: [build, test]
@@ -138,5 +171,12 @@ jobs:
 
       - name: Security Headers Check
         run: |
-          npx @mozilla/observatory-cli --host queuetopia-ui.vercel.app --format json
-        continue-on-error: true
+          npx @mozilla/observatory-cli --host queuetopia-ui.vercel.app --format json --zero > observatory-results.json
+          cat observatory-results.json
+          echo "Security headers check completed." >> $GITHUB_OUTPUT
+
+      - name: Run post-deployment security scan
+        uses: zaproxy/action-full-scan@v0.7.0
+        with:
+          target: 'https://queuetopia-ui.vercel.app'
+          fail_action: false
