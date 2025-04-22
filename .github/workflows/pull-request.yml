@@ -103,7 +103,7 @@ jobs:
       - name: Run OWASP ZAP Scan against local server (DAST)
         uses: zaproxy/action-baseline@v0.9.0
         with:
-          target: 'http://localhost:5173'
+          target: 'http://localhost:4173'
           allow_issue_writing: false
           cmd_options: '-a -j -r zap-report.html'
 
