@@ -111,7 +111,7 @@ jobs:
       - name: Run OWASP ZAP Scan (DAST)
         uses: zaproxy/action-full-scan@v0.12.0
         with:
-          target: 'https://queuetopia-ui.vercel.app'
+          target: ${{ steps.deploy.outputs.url }}
           fail_action: false
 
       - name: Add ZAP scan results to summary
