@@ -21,8 +21,47 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
+      - name: Run npm audit
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
       - name: Run Lint
         run: npm run lint
 
+      - name: Generate Software Bill of Materials
+        run: npx @cyclonedx/cyclonedx-npm --output sbom.json
+
       - name: Build Vite
         run: npm run build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: dist/
+
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Dependencies
+        run: npm install
+
+      # Unit tests
+      - name: Run Unit Tests
+        run: npm test
+
+      # Security testing
+      - name: Run OWASP ZAP Scan
+        uses: zaproxy/action-baseline@v0.9.0
+        with:
+          target: 'https://queuetopia-ui.vercel.app'
+          allow_issue_writing: false
