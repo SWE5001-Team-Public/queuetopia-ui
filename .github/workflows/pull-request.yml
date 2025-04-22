@@ -99,16 +99,20 @@ jobs:
         run: |
           npm run preview &
           sleep 5
+          curl -I http://localhost:4173 || (echo "Server failed to start" && exit 1)
 
       - name: Run OWASP ZAP Scan against local server (DAST)
         uses: zaproxy/action-baseline@v0.9.0
         with:
           target: 'http://localhost:4173'
           allow_issue_writing: false
-          cmd_options: '-a -j -r zap-report.html'
+          cmd_options: '-a -j'
 
       - name: Upload ZAP scan results
         uses: actions/upload-artifact@v4
         with:
           name: zap-scan-results
-          path: zap-report.html
+          path: |
+            report_html.html
+            report_json.json
+            report_md.md
