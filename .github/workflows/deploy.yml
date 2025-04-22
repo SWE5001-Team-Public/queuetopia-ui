@@ -72,9 +72,37 @@ jobs:
 
       - name: Security Headers Check
         run: |
-          npx @mozilla/observatory-cli --host queuetopia-ui.vercel.app --format json --zero > observatory-results.json
-          cat observatory-results.json
-          echo "Security headers check completed." >> $GITHUB_OUTPUT
+          echo "## Security Headers Analysis" >> $GITHUB_STEP_SUMMARY
+          # Get headers and save to a file
+          curl -s -I https://queuetopia-ui.vercel.app > headers.txt
+
+          # Check for important security headers
+          echo "### Security Headers Found" >> $GITHUB_STEP_SUMMARY
+          echo "| Header | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "| ------ | ----- |" >> $GITHUB_STEP_SUMMARY
+
+          # Extract and display important security headers
+          grep -i "strict-transport-security\|content-security-policy\|x-content-type-options\|x-frame-options\|x-xss-protection\|referrer-policy\|permissions-policy" headers.txt | \
+          awk -F': ' '{print "| " $1 " | " $2 " |"}' >> $GITHUB_STEP_SUMMARY
+
+          # Check for missing headers
+          echo "### Missing Critical Headers" >> $GITHUB_STEP_SUMMARY
+          missing=""
+
+          grep -q -i "strict-transport-security" headers.txt || missing="$missing\n- Strict-Transport-Security"
+          grep -q -i "content-security-policy" headers.txt || missing="$missing\n- Content-Security-Policy"
+          grep -q -i "x-content-type-options" headers.txt || missing="$missing\n- X-Content-Type-Options"
+          grep -q -i "x-frame-options" headers.txt || missing="$missing\n- X-Frame-Options"
+          grep -q -i "referrer-policy" headers.txt || missing="$missing\n- Referrer-Policy"
+
+          if [ -z "$missing" ]; then
+            echo "✅ All critical security headers are present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo -e "$missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          # Upload headers for reference
+          cat headers.txt
 
       - name: Run post-deployment security scan
         uses: zaproxy/action-full-scan@v0.7.0
@@ -146,9 +174,37 @@ jobs:
 
       - name: Security Headers Check
         run: |
-          npx @mozilla/observatory-cli --host queuetopia-ui.vercel.app --format json --zero > observatory-results.json
-          cat observatory-results.json
-          echo "Security headers check completed." >> $GITHUB_OUTPUT
+          echo "## Security Headers Analysis" >> $GITHUB_STEP_SUMMARY
+          # Get headers and save to a file
+          curl -s -I https://queuetopia-ui.vercel.app > headers.txt
+
+          # Check for important security headers
+          echo "### Security Headers Found" >> $GITHUB_STEP_SUMMARY
+          echo "| Header | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "| ------ | ----- |" >> $GITHUB_STEP_SUMMARY
+
+          # Extract and display important security headers
+          grep -i "strict-transport-security\|content-security-policy\|x-content-type-options\|x-frame-options\|x-xss-protection\|referrer-policy\|permissions-policy" headers.txt | \
+          awk -F': ' '{print "| " $1 " | " $2 " |"}' >> $GITHUB_STEP_SUMMARY
+
+          # Check for missing headers
+          echo "### Missing Critical Headers" >> $GITHUB_STEP_SUMMARY
+          missing=""
+
+          grep -q -i "strict-transport-security" headers.txt || missing="$missing\n- Strict-Transport-Security"
+          grep -q -i "content-security-policy" headers.txt || missing="$missing\n- Content-Security-Policy"
+          grep -q -i "x-content-type-options" headers.txt || missing="$missing\n- X-Content-Type-Options"
+          grep -q -i "x-frame-options" headers.txt || missing="$missing\n- X-Frame-Options"
+          grep -q -i "referrer-policy" headers.txt || missing="$missing\n- Referrer-Policy"
+
+          if [ -z "$missing" ]; then
+            echo "✅ All critical security headers are present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo -e "$missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          # Upload headers for reference
+          cat headers.txt
 
       - name: Run post-deployment security scan
         uses: zaproxy/action-full-scan@v0.7.0
