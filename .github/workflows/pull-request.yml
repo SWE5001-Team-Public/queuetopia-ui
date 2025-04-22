@@ -31,11 +31,36 @@ jobs:
           npm audit --audit-level=moderate || echo "Moderate or higher vulnerabilities found"
           npm audit --audit-level=high || exit 1
 
+      - name: Add npm audit results to summary
+        if: always()
+        run: |
+          echo "## NPM Audit Results" >> $GITHUB_STEP_SUMMARY
+          if [ -f "npm-audit-report.json" ]; then
+            echo "### Summary" >> $GITHUB_STEP_SUMMARY
+            jq -r '"Found \(.metadata.vulnerabilities.total) vulnerabilities total (\(.metadata.vulnerabilities.info) info, \(.metadata.vulnerabilities.low) low, \(.metadata.vulnerabilities.moderate) moderate, \(.metadata.vulnerabilities.high) high, \(.metadata.vulnerabilities.critical) critical)"' npm-audit-report.json >> $GITHUB_STEP_SUMMARY
+
+            echo "### Details" >> $GITHUB_STEP_SUMMARY
+            jq -r '.vulnerabilities | to_entries[] | "- **\(.key)**: \(.value.severity) severity - \(.value.title)\n  - Via: \(.value.via | if type == "array" then map(.title) | join(", ") else .title end)\n  - Fix available: \(.value.fixAvailable // "No")"' npm-audit-report.json >> $GITHUB_STEP_SUMMARY || echo "No vulnerabilities details found" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No npm audit report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
       - name: Run Snyk to check for vulnerabilities
         uses: snyk/actions/node@master
         continue-on-error: true
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+      - name: Add Snyk results to summary
+        if: always()
+        run: |
+          echo "## Snyk Vulnerability Scan Results" >> $GITHUB_STEP_SUMMARY
+          if [ -f "snyk-report.json" ]; then
+            echo "Found $(jq '.vulnerabilities | length' snyk-report.json) vulnerabilities" >> $GITHUB_STEP_SUMMARY
+            jq -r '.vulnerabilities[] | "- " + .packageName + ": " + .severity + " severity"' snyk-report.json >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No Snyk report found" >> $GITHUB_STEP_SUMMARY
+          fi
 
       - name: Run Lint
         run: npm run lint
@@ -95,16 +120,13 @@ jobs:
           format: 'HTML'
           out: 'reports'
 
-      - name: Run OWASP ZAP Scan against local server (DAST)
-        uses: zaproxy/action-baseline@v0.14.0
-        with:
-          target: 'https://queuetopia-ui.vercel.app/'
-
-      - name: Upload ZAP scan results
-        uses: actions/upload-artifact@v4
-        with:
-          name: zap-security-report
-          path: |
-            report_html.html
-            report_json.json
-            report_md.md
+      - name: Add SCA results to summary
+        if: always()
+        run: |
+          echo "## OWASP Dependency-Check Results" >> $GITHUB_STEP_SUMMARY
+          if [ -f "reports/dependency-check-report.xml" ]; then
+            echo "Summary of vulnerabilities found:" >> $GITHUB_STEP_SUMMARY
+            grep -o "<severity>[^<]*</severity>" reports/dependency-check-report.xml | sort | uniq -c | sed 's/<severity>/- /g' | sed 's/<\/severity>/ vulnerabilities/g' >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No Dependency-Check report found" >> $GITHUB_STEP_SUMMARY
+          fi

@@ -33,73 +33,14 @@ jobs:
           npm audit --audit-level=moderate || echo "Moderate or higher vulnerabilities found"
           npm audit --audit-level=high || exit 1
 
-      - name: Run Snyk to check for vulnerabilities
-        uses: snyk/actions/node@master
-        continue-on-error: true
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-
       - name: Run Lint
         run: npm run lint
-
-      - name: Generate Software Bill of Materials
-        run: npx @cyclonedx/cyclonedx-npm -o sbom.json
 
       - name: Build Vite
         run: npm run build
 
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-artifacts
-          path: dist/
-
-      - name: Upload security reports
-        uses: actions/upload-artifact@v4
-        with:
-          name: security-reports
-          path: |
-            npm-audit-report.json
-            sbom.json
-            snyk-report.json
-
-  test:
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Run ESLint with security plugins
-        run: |
-          npm install eslint eslint-plugin-security
-          npx eslint --plugin security --ext .js,.jsx,.ts,.tsx src/
-
-      - name: OWASP Dependency-Check
-        uses: dependency-check/Dependency-Check_Action@main
-        with:
-          project: 'queuetopia-ui'
-          path: '.'
-          format: 'HTML'
-          out: 'reports'
-
-      - name: Run OWASP ZAP Scan
-        uses: zaproxy/action-baseline@v0.9.0
-        with:
-          target: 'https://queuetopia-ui.vercel.app'
-          allow_issue_writing: true
-          cmd_options: '-a -j'
-
   deploy-integration:
-    needs: [build, test]
+    needs: build
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_production == 'false')
     runs-on: ubuntu-latest
     environment:
@@ -141,8 +82,42 @@ jobs:
           target: 'https://queuetopia-ui.vercel.app'
           fail_action: false
 
+      - name: Run OWASP ZAP Scan (DAST)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'https://queuetopia-ui.vercel.app/'
+
+      - name: Add ZAP scan results to summary
+        if: always()
+        run: |
+          echo "## OWASP ZAP Scan Results" >> $GITHUB_STEP_SUMMARY
+          if [ -f "report_md.md" ]; then
+            cat report_md.md >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP scan report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if [ -f "report_json.json" ]; then
+            echo "### ZAP Scan Detail Summary" >> $GITHUB_STEP_SUMMARY
+            jq -r '"- Total alerts: \(.site[0].alerts | length)\n- High risk alerts: \(.site[0].alerts | map(select(.riskcode=="3")) | length)\n- Medium risk alerts: \(.site[0].alerts | map(select(.riskcode=="2")) | length)\n- Low risk alerts: \(.site[0].alerts | map(select(.riskcode=="1")) | length)\n- Informational alerts: \(.site[0].alerts | map(select(.riskcode=="0")) | length)"' report_json.json >> $GITHUB_STEP_SUMMARY
+
+            echo "### Top Issues" >> $GITHUB_STEP_SUMMARY
+            jq -r '.site[0].alerts | sort_by(.riskcode) | reverse | .[0:5] | .[] | "- [\(.riskdesc)] **\(.name)**: \(.desc | gsub("</?p>"; "") | gsub("</?.*?>"; " ") | .[0:100])..."' report_json.json >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP JSON report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Upload DAST scan results
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-security-report
+          path: |
+            report_html.html
+            report_json.json
+            report_md.md
+
   deploy-production:
-    needs: [build, test]
+    needs: build
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_production == 'true'
     runs-on: ubuntu-latest
     environment:
@@ -180,3 +155,37 @@ jobs:
         with:
           target: 'https://queuetopia-ui.vercel.app'
           fail_action: false
+
+      - name: Run OWASP ZAP Scan (DAST)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'https://queuetopia-ui.vercel.app/'
+
+      - name: Add ZAP scan results to summary
+        if: always()
+        run: |
+          echo "## OWASP ZAP Scan Results" >> $GITHUB_STEP_SUMMARY
+          if [ -f "report_md.md" ]; then
+            cat report_md.md >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP scan report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if [ -f "report_json.json" ]; then
+            echo "### ZAP Scan Detail Summary" >> $GITHUB_STEP_SUMMARY
+            jq -r '"- Total alerts: \(.site[0].alerts | length)\n- High risk alerts: \(.site[0].alerts | map(select(.riskcode=="3")) | length)\n- Medium risk alerts: \(.site[0].alerts | map(select(.riskcode=="2")) | length)\n- Low risk alerts: \(.site[0].alerts | map(select(.riskcode=="1")) | length)\n- Informational alerts: \(.site[0].alerts | map(select(.riskcode=="0")) | length)"' report_json.json >> $GITHUB_STEP_SUMMARY
+
+            echo "### Top Issues" >> $GITHUB_STEP_SUMMARY
+            jq -r '.site[0].alerts | sort_by(.riskcode) | reverse | .[0:5] | .[] | "- [\(.riskdesc)] **\(.name)**: \(.desc | gsub("</?p>"; "") | gsub("</?.*?>"; " ") | .[0:100])..."' report_json.json >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP JSON report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Upload DAST scan results
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-security-report
+          path: |
+            report_html.html
+            report_json.json
+            report_md.md
