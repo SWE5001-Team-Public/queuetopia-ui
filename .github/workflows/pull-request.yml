@@ -96,11 +96,9 @@ jobs:
           out: 'reports'
 
       - name: Run OWASP ZAP Scan against local server (DAST)
-        uses: zaproxy/action-baseline@v0.9.0
+        uses: zaproxy/action-baseline@v0.14.0
         with:
           target: 'https://queuetopia-ui.vercel.app/'
-          allow_issue_writing: false
-          cmd_options: '-a -j'
 
       - name: Upload ZAP scan results
         uses: actions/upload-artifact@v4
