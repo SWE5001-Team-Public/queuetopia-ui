@@ -77,7 +77,7 @@ jobs:
           npm install eslint eslint-plugin-security
           npx eslint --plugin security --ext .js,.jsx,.ts,.tsx src/
 
-      - name: OWASP Dependency-Check
+      - name: OWASP Dependency-Check (SCA)
         uses: dependency-check/Dependency-Check_Action@main
         with:
           project: 'queuetopia-ui'
@@ -85,9 +85,14 @@ jobs:
           format: 'HTML'
           out: 'reports'
 
-      - name: Run OWASP ZAP Scan
+      - name: Start local server
+        run: |
+          npm run dev &
+          sleep 5
+
+      - name: Run OWASP ZAP Scan against local server (DAST)
         uses: zaproxy/action-baseline@v0.9.0
         with:
-          target: 'https://queuetopia-ui.vercel.app'
+          target: 'http://localhost:5173'
           allow_issue_writing: true
           cmd_options: '-a -j'
