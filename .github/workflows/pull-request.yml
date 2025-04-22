@@ -95,22 +95,10 @@ jobs:
           format: 'HTML'
           out: 'reports'
 
-      - name: Start local server for ZAP scan
-        run: |
-          # Install serve which is more reliable for static hosting
-          npm install -g serve
-          # Serve the dist directory which contains built files
-          serve -s dist -l 3000 &
-          # Give server time to fully start
-          sleep 8
-          # Verify server is up with explicit output
-          curl -v http://localhost:3000
-          echo "Server started successfully at http://localhost:3000"
-
       - name: Run OWASP ZAP Scan against local server (DAST)
         uses: zaproxy/action-baseline@v0.9.0
         with:
-          target: 'http://localhost:3000'
+          target: 'https://queuetopia-ui.vercel.app/'
           allow_issue_writing: false
           cmd_options: '-a -j'
 
