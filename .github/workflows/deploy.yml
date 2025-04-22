@@ -108,16 +108,11 @@ jobs:
           # Upload headers for reference
           cat headers.txt
 
-      - name: Run post-deployment security scan
-        uses: zaproxy/action-full-scan@v0.7.0
+      - name: Run OWASP ZAP Scan (DAST)
+        uses: zaproxy/action-full-scan@v0.12.0
         with:
           target: 'https://queuetopia-ui.vercel.app'
           fail_action: false
-
-      - name: Run OWASP ZAP Scan (DAST)
-        uses: zaproxy/action-baseline@v0.14.0
-        with:
-          target: 'https://queuetopia-ui.vercel.app/'
 
       - name: Add ZAP scan results to summary
         if: always()
@@ -210,16 +205,11 @@ jobs:
           # Upload headers for reference
           cat headers.txt
 
-      - name: Run post-deployment security scan
-        uses: zaproxy/action-full-scan@v0.7.0
+      - name: Run OWASP ZAP Scan (DAST)
+        uses: zaproxy/action-full-scan@v0.12.0
         with:
           target: 'https://queuetopia-ui.vercel.app'
           fail_action: false
-
-      - name: Run OWASP ZAP Scan (DAST)
-        uses: zaproxy/action-baseline@v0.14.0
-        with:
-          target: 'https://queuetopia-ui.vercel.app/'
 
       - name: Add ZAP scan results to summary
         if: always()
