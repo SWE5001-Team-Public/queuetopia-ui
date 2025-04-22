@@ -12,6 +12,10 @@ on:
         required: true
         default: false
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,6 +30,12 @@ jobs:
 
       - name: Install Dependencies
         run: npm install
+
+      - name: Run npm audit
+        run: |
+          npm audit --json > npm-audit-report.json || true
+          npm audit --audit-level=moderate || echo "Moderate or higher vulnerabilities found"
+          npm audit --audit-level=high || exit 1
 
       - name: Run Lint
         run: npm run lint
@@ -64,6 +74,75 @@ jobs:
           URL=$(vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }})
           echo "url=$URL" >> $GITHUB_OUTPUT
 
+      - name: Security Headers Check
+        run: |
+          echo "## Security Headers Analysis" >> $GITHUB_STEP_SUMMARY
+          # Get headers and save to a file
+          curl -s -I https://queuetopia-ui.vercel.app > headers.txt
+
+          # Check for important security headers
+          echo "### Security Headers Found" >> $GITHUB_STEP_SUMMARY
+          echo "| Header | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "| ------ | ----- |" >> $GITHUB_STEP_SUMMARY
+
+          # Extract and display important security headers
+          grep -i "strict-transport-security\|content-security-policy\|x-content-type-options\|x-frame-options\|x-xss-protection\|referrer-policy\|permissions-policy" headers.txt | \
+          awk -F': ' '{print "| " $1 " | " $2 " |"}' >> $GITHUB_STEP_SUMMARY
+
+          # Check for missing headers
+          echo "### Missing Critical Headers" >> $GITHUB_STEP_SUMMARY
+          missing=""
+
+          grep -q -i "strict-transport-security" headers.txt || missing="$missing\n- Strict-Transport-Security"
+          grep -q -i "content-security-policy" headers.txt || missing="$missing\n- Content-Security-Policy"
+          grep -q -i "x-content-type-options" headers.txt || missing="$missing\n- X-Content-Type-Options"
+          grep -q -i "x-frame-options" headers.txt || missing="$missing\n- X-Frame-Options"
+          grep -q -i "referrer-policy" headers.txt || missing="$missing\n- Referrer-Policy"
+
+          if [ -z "$missing" ]; then
+            echo "✅ All critical security headers are present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo -e "$missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          # Upload headers for reference
+          cat headers.txt
+
+      - name: Run OWASP ZAP Scan (DAST)
+        uses: zaproxy/action-full-scan@v0.12.0
+        with:
+          target: 'https://queuetopia-ui.vercel.app'
+          fail_action: false
+
+      - name: Add ZAP scan results to summary
+        if: always()
+        run: |
+          echo "## OWASP ZAP Scan Results" >> $GITHUB_STEP_SUMMARY
+          if [ -f "report_md.md" ]; then
+            cat report_md.md >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP scan report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if [ -f "report_json.json" ]; then
+            echo "### ZAP Scan Detail Summary" >> $GITHUB_STEP_SUMMARY
+            jq -r '"- Total alerts: \(.site[0].alerts | length)\n- High risk alerts: \(.site[0].alerts | map(select(.riskcode=="3")) | length)\n- Medium risk alerts: \(.site[0].alerts | map(select(.riskcode=="2")) | length)\n- Low risk alerts: \(.site[0].alerts | map(select(.riskcode=="1")) | length)\n- Informational alerts: \(.site[0].alerts | map(select(.riskcode=="0")) | length)"' report_json.json >> $GITHUB_STEP_SUMMARY
+
+            echo "### Top Issues" >> $GITHUB_STEP_SUMMARY
+            jq -r '.site[0].alerts | sort_by(.riskcode) | reverse | .[0:5] | .[] | "- [\(.riskdesc)] **\(.name)**: \(.desc | gsub("</?p>"; "") | gsub("</?.*?>"; " ") | .[0:100])..."' report_json.json >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP JSON report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Upload DAST scan results
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-security-report
+          path: |
+            report_html.html
+            report_json.json
+            report_md.md
+
   deploy-production:
     needs: build
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.deploy_to_production == 'true'
@@ -91,3 +170,72 @@ jobs:
         run: |
           URL=$(vercel deploy --prod --token=${{ secrets.VERCEL_TOKEN }})
           echo "url=https://queuetopia-ui.vercel.app/" >> $GITHUB_OUTPUT
+
+      - name: Security Headers Check
+        run: |
+          echo "## Security Headers Analysis" >> $GITHUB_STEP_SUMMARY
+          # Get headers and save to a file
+          curl -s -I https://queuetopia-ui.vercel.app > headers.txt
+
+          # Check for important security headers
+          echo "### Security Headers Found" >> $GITHUB_STEP_SUMMARY
+          echo "| Header | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "| ------ | ----- |" >> $GITHUB_STEP_SUMMARY
+
+          # Extract and display important security headers
+          grep -i "strict-transport-security\|content-security-policy\|x-content-type-options\|x-frame-options\|x-xss-protection\|referrer-policy\|permissions-policy" headers.txt | \
+          awk -F': ' '{print "| " $1 " | " $2 " |"}' >> $GITHUB_STEP_SUMMARY
+
+          # Check for missing headers
+          echo "### Missing Critical Headers" >> $GITHUB_STEP_SUMMARY
+          missing=""
+
+          grep -q -i "strict-transport-security" headers.txt || missing="$missing\n- Strict-Transport-Security"
+          grep -q -i "content-security-policy" headers.txt || missing="$missing\n- Content-Security-Policy"
+          grep -q -i "x-content-type-options" headers.txt || missing="$missing\n- X-Content-Type-Options"
+          grep -q -i "x-frame-options" headers.txt || missing="$missing\n- X-Frame-Options"
+          grep -q -i "referrer-policy" headers.txt || missing="$missing\n- Referrer-Policy"
+
+          if [ -z "$missing" ]; then
+            echo "✅ All critical security headers are present" >> $GITHUB_STEP_SUMMARY
+          else
+            echo -e "$missing" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          # Upload headers for reference
+          cat headers.txt
+
+      - name: Run OWASP ZAP Scan (DAST)
+        uses: zaproxy/action-full-scan@v0.12.0
+        with:
+          target: 'https://queuetopia-ui.vercel.app'
+          fail_action: false
+
+      - name: Add ZAP scan results to summary
+        if: always()
+        run: |
+          echo "## OWASP ZAP Scan Results" >> $GITHUB_STEP_SUMMARY
+          if [ -f "report_md.md" ]; then
+            cat report_md.md >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP scan report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if [ -f "report_json.json" ]; then
+            echo "### ZAP Scan Detail Summary" >> $GITHUB_STEP_SUMMARY
+            jq -r '"- Total alerts: \(.site[0].alerts | length)\n- High risk alerts: \(.site[0].alerts | map(select(.riskcode=="3")) | length)\n- Medium risk alerts: \(.site[0].alerts | map(select(.riskcode=="2")) | length)\n- Low risk alerts: \(.site[0].alerts | map(select(.riskcode=="1")) | length)\n- Informational alerts: \(.site[0].alerts | map(select(.riskcode=="0")) | length)"' report_json.json >> $GITHUB_STEP_SUMMARY
+
+            echo "### Top Issues" >> $GITHUB_STEP_SUMMARY
+            jq -r '.site[0].alerts | sort_by(.riskcode) | reverse | .[0:5] | .[] | "- [\(.riskdesc)] **\(.name)**: \(.desc | gsub("</?p>"; "") | gsub("</?.*?>"; " ") | .[0:100])..."' report_json.json >> $GITHUB_STEP_SUMMARY
+          else
+            echo "No ZAP JSON report found" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Upload DAST scan results
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-security-report
+          path: |
+            report_html.html
+            report_json.json
+            report_md.md
