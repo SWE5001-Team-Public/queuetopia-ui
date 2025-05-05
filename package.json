@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.69.0",
-    "@types/lodash": "^4.17.15",
+    "@types/lodash": "^4.17.16",
     "@vercel/speed-insights": "^1.2.0",
     "axios": "^1.7.9",
     "clsx": "^2.1.1",
