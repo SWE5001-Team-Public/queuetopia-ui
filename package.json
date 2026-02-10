@@ -21,7 +21,7 @@
     "@tanstack/react-query": "^5.69.0",
     "@types/lodash": "^4.17.15",
     "@vercel/speed-insights": "^1.2.0",
-    "axios": "^1.7.9",
+    "axios": "^1.13.5",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.13",
     "lodash": "^4.17.21",
